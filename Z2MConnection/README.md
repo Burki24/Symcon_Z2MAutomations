@@ -26,7 +26,7 @@ jeweiligen Z2M-System.
 
 - Symcon ab Version **9.0** mit PHP **8.5** und installierter Library Z2MAutomations.
 - Ein erreichbares Zigbee2MQTT-System und dessen genaues **Basistopic**.
-- Ein vorhandener Symcon **MQTT Client** oder **MQTT Server**, über den dieses
+- Ein vorhandener Symcon **MQTT Client**, **MQTT Server** oder unser **MQTT 5 Client**, über den dieses
   Z2M-System erreichbar ist.
 - Für die Geräteauswahl und Ausführung der Automationen die mitgelieferte
   Erweiterung **z2m-automations.mjs** im jeweiligen Z2M-System. Sie lässt sich
@@ -77,10 +77,11 @@ der zugeordneten Schnittstelle.
 | Vorhandener Aufbau | Schnittstelle für die Z2M-Verbindung |
 | --- | --- |
 | Zigbee2MQTT verwendet einen externen Broker, beispielsweise Mosquitto. | Den Symcon **MQTT Client** auswählen, der mit genau diesem Broker verbunden ist. |
+| Der externe Broker wird über unsere MQTT-5-Anbindung erreicht. | Den **MQTT 5 Client** auswählen. Dessen übergeordneter **MQTT 5 Socket** bleibt die I/O-Verbindung; der Socket wird nicht direkt mit Z2MConnection verbunden. |
 | Zigbee2MQTT verwendet Symcon selbst als MQTT-Broker. | Den entsprechenden Symcon **MQTT Server** auswählen. |
 
 Serveradresse, Port, Benutzername, Passwort und Verschlüsselung werden in der
-nativen MQTT-Anbindung eingestellt. Im Z2M-Verbindungsmodul sind dafür keine
+jeweiligen MQTT-Anbindung eingestellt. Im Z2M-Verbindungsmodul sind dafür keine
 zusätzlichen Zugangsdaten nötig.
 
 ### 4.2 Basistopic und Wartezeit einstellen
@@ -108,7 +109,7 @@ anfangs den Wert 1.
 
 ### 4.3 Die benötigten Topics abonnieren
 
-Bei Verwendung eines **MQTT Client** müssen dessen Abonnements die Z2M-Meldungen
+Bei Verwendung eines **MQTT Client** oder **MQTT 5 Client** müssen dessen Abonnements die Z2M-Meldungen
 enthalten. Für das Basistopic `zigbee2mqtt` sind dies:
 
 ```text
@@ -121,13 +122,18 @@ Ein bereits vorhandenes Abonnement `#` schließt beide Bereiche ein.
 Die hier verwendeten Platzhalter gehören in die Abonnements des MQTT Client,
 nicht in das Basistopic des Verbindungsmoduls.
 
+Auch beim **MQTT 5 Client** werden Abonnements und Zugangsdaten ausschließlich
+in der Gateway-Instanz gepflegt. Z2MConnection nutzt dessen kompatible
+PUBLISH-Datenschnittstelle und ändert diese Einstellungen nicht. Eine bestehende
+Verbindung wird durch das Modulupdate nicht automatisch auf MQTT 5 umgestellt.
+
 ### 4.4 Die Verbindung einschalten und speichern
 
 1. **MQTT-Anbindung aktivieren** einschalten.
 2. Die Einstellungen mit dem normalen Symcon-Button **Übernehmen** speichern.
 3. Anschließend die Verbindung wie im nächsten Abschnitt beschrieben prüfen.
 
-Mehrere Z2M-Verbindungen dürfen denselben MQTT Client verwenden, wenn ihre
+Mehrere Z2M-Verbindungen dürfen denselben MQTT Client oder MQTT 5 Client verwenden, wenn ihre
 Basistopics unterschiedlich sind. Bei getrennten Brokern die jeweils passende
 MQTT-Anbindung auswählen. Für systemübergreifende Automationen benötigt jedes
 Z2M-System im Verbund ein eindeutiges Basistopic, auch bei getrennten Brokern.

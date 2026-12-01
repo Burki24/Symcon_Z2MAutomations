@@ -31,7 +31,7 @@ Zugang zu demselben Designer.
 
 - Symcon ab **9.0** mit PHP **8.5** und installierter Library Z2MAutomations.
 - Für jedes Z2M-System eine eingerichtete **Zigbee2MQTT Verbindung**. Diese
-  verwendet den passenden Symcon MQTT Client oder MQTT Server und das genaue
+  verwendet den passenden Symcon MQTT Client, MQTT Server oder unseren MQTT 5 Client und das genaue
   Basistopic. Die Einrichtung beschreibt die [Anleitung des Verbindungsmoduls](../Z2MConnection/README.md).
 - Die mitgelieferte Erweiterung **z2m-automations.mjs** auf jedem beteiligten
   Z2M-System. Die Installation ist über die Verbindung oder die Zentrale möglich.

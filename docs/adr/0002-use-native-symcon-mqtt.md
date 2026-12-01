@@ -29,6 +29,13 @@ Publish-Aufruf und keine Installation, Freischaltung, Neustarts oder Schaltbefeh
 
 ## Folgen
 
+Ergänzung vom 01.12.2026: Z2MConnection lässt zusätzlich unseren MQTT 5 Client
+mit seinem kompatiblen nativen PUBLISH-Datenvertrag zu. Eine gemeinsame Liste
+gilt für Auswahl, Transport, zentrale Zuordnung und Übernahmeprüfung. Es entsteht
+kein weiterer Datenflussadapter; vorhandene Gateway-Zuordnungen werden nicht
+automatisch gewechselt. Die Zentrale selbst behält ihren später ergänzten
+Einrichtungsweg ohne eigene MQTT-Schnittstelle.
+
 Der Benutzer muss beim MQTT Client ein passendes Abonnement sicherstellen.
 Der Empfangsfilter des Moduls ersetzt kein Broker-Abonnement.
 Mehrere Module können dieselbe Verbindung teilen. Eine Instanz bindet ihren

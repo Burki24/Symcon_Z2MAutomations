@@ -70,7 +70,7 @@ Mit **Automationsdesigner öffnen** geht es von hier in das eigene Webfrontend.
 
 - Symcon ab Version **9.0** mit PHP **8.5**.
 - Ein erreichbares Zigbee2MQTT-System und eine passende Symcon-Instanz vom Typ
-  **MQTT Client** oder **MQTT Server**.
+  **MQTT Client**, **MQTT Server** oder unser **MQTT 5 Client**.
 - Für die Installation der Erweiterung muss externes JavaScript in Z2M bereits
   freigeschaltet sein. Die Library ändert diese Einstellung nicht.
 - Für Aktionen zwischen getrennten Brokern eine MQTT-Bridge und passende
@@ -116,7 +116,7 @@ Die Bedienung der einzelnen Funktionen steht in der README des jeweiligen Moduls
   - Die Zentrale benötigt keine eigene MQTT-Schnittstelle.
 - [Zigbee2MQTT Verbindung](Z2MConnection/README.md)
   - Eine Verbindungsinstanz je Z2M-System, verbunden mit dessen vorhandenem
-    MQTT Client oder MQTT Server.
+    MQTT Client, MQTT Server oder MQTT 5 Client.
   - Stellt die Verbindung zum jeweiligen Z2M-System sowie dessen Erweiterungsstand
     und Gerätedaten für die Zentrale bereit.
   - Die Modulanleitung enthält auch die
@@ -136,7 +136,7 @@ Als Zweig **main** verwenden.
 ## 5. Konfiguration in Symcon
 
 1. Je Z2M-System eine Instanz **Zigbee2MQTT Verbindung** anlegen und dem passenden
-   MQTT Client oder MQTT Server zuordnen. Das Z2M-Basistopic eintragen, die
+   MQTT Client, MQTT Server oder MQTT 5 Client zuordnen. Das Z2M-Basistopic eintragen, die
    MQTT-Anbindung im Modul aktivieren und die Verbindung prüfen.
 2. Eine **Zigbee2MQTT Automationszentrale** anlegen. Im Bereich **Z2M-Systeme**
    die gewünschten Verbindungen anhaken und **Systemzuordnung übernehmen** wählen.

@@ -13,7 +13,7 @@ set_error_handler(static function (int $severity, string $message, string $file,
 });
 $library = json_decode(file_get_contents($root . '/library.json'), true, 512, JSON_THROW_ON_ERROR);
 IPS\Kernel::reset();
-foreach (['Z2MAutomations', 'Z2MConnection', 'tests/fixtures/MQTTClient', 'tests/fixtures/Z2MDevice'] as $folder) IPS\ModuleLoader::loadSingleModule($root . '/' . $folder, $library['id']);
+foreach (['Z2MAutomations', 'Z2MConnection', 'tests/fixtures/MQTTClient', 'tests/fixtures/MQTT5Client', 'tests/fixtures/Z2MDevice'] as $folder) IPS\ModuleLoader::loadSingleModule($root . '/' . $folder, $library['id']);
 
 use Z2MAutomations\SystemContract;
 use Z2MAutomations\WorkspaceState;
@@ -95,23 +95,26 @@ $scenario = static function (int $count) use (&$directories, $decode): array
     $directories[] = TakeoverProbe::$storage;
     $parentID = IPS_CreateInstance(Z2MProtocol::MQTT_CLIENT);
     IPS_ApplyChanges($parentID);
+    $mqtt5Parent = IPS_CreateInstance('{7B0A22DD-3D1D-4812-A178-64F11B37A17D}');
+    IPS_ApplyChanges($mqtt5Parent);
     $managerID = IPS_CreateInstance(SystemContract::SOURCE_MODULE);
     $manager = IPS\InstanceManager::getInstanceInterface($managerID);
     $rows = $originals = [];
     for ($i = 0; $i < $count; $i++) {
+        $sourceParent = $i === 1 ? $mqtt5Parent : $parentID;
         $sourceID = IPS_CreateInstance(SystemContract::SOURCE_MODULE);
-        IPS_ConnectInstance($sourceID, $parentID);
+        IPS_ConnectInstance($sourceID, $sourceParent);
         IPS_SetProperty($sourceID, 'BaseTopic', 'synthetic/system_' . $i);
         if ($i === 1) IPS_SetProperty($sourceID, 'PeerModuleID', $rows[0]['sourceInstance']);
         IPS_ApplyChanges($sourceID);
         $source = IPS\InstanceManager::getInstanceInterface($sourceID);
         $source->Seed($i === 1 ? $rows[0]['sourceInstance'] : 0);
         $connectionID = IPS_CreateInstance(SystemContract::CONNECTION_MODULE);
-        IPS_ConnectInstance($connectionID, $parentID);
+        IPS_ConnectInstance($connectionID, $sourceParent);
         IPS_SetProperty($connectionID, 'BaseTopic', 'synthetic/system_' . $i);
         IPS_ApplyChanges($connectionID);
         $deviceID = IPS_CreateInstance('{E5BB36C6-A70B-EB23-3716-9151A09AC8A2}');
-        IPS_ConnectInstance($deviceID, $parentID);
+        IPS_ConnectInstance($deviceID, $sourceParent);
         IPS_SetProperty($deviceID, 'IEEE', '0x00124b0000000001');
         IPS_SetProperty($deviceID, 'MQTTBaseTopic', 'synthetic/system_' . $i);
         IPS_ApplyChanges($deviceID);

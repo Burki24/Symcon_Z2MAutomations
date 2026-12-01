@@ -8,6 +8,13 @@ Veröffentlichungscommit zugeordnet; die automatische Versionierung bleibt maßg
 
 ## Neu
 
+- Z2MConnection unterstützt zusätzlich unseren **MQTT 5 Client** als Gateway.
+  Auswahl, Transportstatus, zentrale Systemzuordnung und Übernahmevorschau
+  verwenden dieselbe Liste unterstützter Gateways. Der vorhandene
+  PUBLISH-Datenvertrag bleibt erhalten; bestehende Verbindungen, Abonnements
+  und Zugangsdaten werden nicht automatisch verändert. Debug erklärt die
+  Gateway-Erkennung und eine abgelehnte Zuordnung.
+
 - Eine gemeinsame Übersicht zeigt die gespeicherten Automationen aller
   zugeordneten Z2M-Systeme, deren Freigaben und den bestätigten Betriebszustand.
   Bei unterbrochener Verbindung bleiben frühere Beobachtungen als solche erkennbar.

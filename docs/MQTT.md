@@ -38,8 +38,13 @@ des [Empfängervertrags der Z2M-Erweiterung](EXTENSION_PROTOCOL.md).
 
 ## Symcon-Verbindung
 
-Native Eltern: MQTT Client {F7A0DD2E-7684-95C0-64C2-D2A9DC47577B} und
-MQTT Server {C6D2AEB3-6E1F-4B2E-8E69-3A1A00246850}.
+Unterstützte Gateways: nativer MQTT Client {F7A0DD2E-7684-95C0-64C2-D2A9DC47577B},
+MQTT Server {C6D2AEB3-6E1F-4B2E-8E69-3A1A00246850} und unser MQTT 5 Client
+{7B0A22DD-3D1D-4812-A178-64F11B37A17D}. Die gemeinsame Liste
+`Z2MProtocol::MQTT_PARENTS` schützt Gateway-Auswahl, Transportstatus,
+Systemzuordnung und Übernahmeprüfung. Der MQTT 5 Socket ist dessen I/O,
+kein direktes Gateway für Z2MConnection. Der MQTT 5 Client muss die benötigten
+Z2M-Topics abonniert haben; die Library ändert keine Gateway-Einstellungen.
 TX-DataID: {043EA491-0325-4ADD-8FC2-A30C8EEB4D3F}.
 RX-DataID: {7F7632D9-FA40-4F38-8DEA-C83CD4325A32}.
 

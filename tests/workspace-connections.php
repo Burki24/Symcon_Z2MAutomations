@@ -18,7 +18,7 @@ $decode = static fn (string $text): array => json_decode($text, true, 64, JSON_T
 $root = dirname(__DIR__);
 IPS\Kernel::reset();
 $library = $decode(file_get_contents($root . '/library.json'));
-foreach (['Z2MAutomations', 'Z2MConnection', 'tests/fixtures/MQTTClient', 'tests/fixtures/MQTTServer'] as $folder) IPS\ModuleLoader::loadSingleModule($root . '/' . $folder, $library['id']);
+foreach (['Z2MAutomations', 'Z2MConnection', 'tests/fixtures/MQTTClient', 'tests/fixtures/MQTTServer', 'tests/fixtures/MQTT5Client'] as $folder) IPS\ModuleLoader::loadSingleModule($root . '/' . $folder, $library['id']);
 
 class DiscoveryManagerProbe extends Z2MAutomations
 {
@@ -169,5 +169,22 @@ $check(IPS_GetInstance($managerID)['ConnectionID'] === 0 && IPS_GetInstance($con
 $check(IPS\InstanceManager::getInstanceInterface($parentID)->sent === [] && IPS\InstanceManager::getInstanceInterface($otherParent)->sent === [], 'Discovery and applying checkboxes emit no MQTT.');
 $debug = implode(' ', $manager->debug);
 $check(str_contains($debug, 'Häkchenauswahl') && str_contains($debug, 'Angehakte') && !str_contains($debug, 'SYNTHETIC_DRAFT') && !str_contains($debug, 'Synthetic MQTT'), 'Debug explains discovery and selection without logging private draft or display names.');
+
+// A separate manager must discover and assign the MQTT 5 connection too.
+$mqtt5Parent = IPS_CreateInstance('{7B0A22DD-3D1D-4812-A178-64F11B37A17D}');
+IPS_ApplyChanges($mqtt5Parent);
+$mqtt5Connection = IPS_CreateInstance(SystemContract::CONNECTION_MODULE);
+IPS_ConnectInstance($mqtt5Connection, $mqtt5Parent);
+IPS_SetProperty($mqtt5Connection, 'BaseTopic', 'synthetic/mqtt5');
+IPS_ApplyChanges($mqtt5Connection);
+$mqtt5ManagerID = IPS_CreateInstance(SystemContract::SOURCE_MODULE);
+$mqtt5Manager = IPS\InstanceManager::getInstanceInterface($mqtt5ManagerID);
+$mqtt5Form = $fields($decode($mqtt5Manager->GetConfigurationForm()));
+$mqtt5Rows = $byID($mqtt5Form);
+$check($mqtt5Rows[$mqtt5Connection]['editable'], 'MQTT 5 connections are selectable in central discovery.');
+$check($mqtt5Manager->ApplyWorkspaceConnections(json_encode([$mqtt5Connection]), $mqtt5Form['WorkspaceFingerprint']['value'], $mqtt5Form['WorkspaceCandidatesFingerprint']['value']), 'Central assignment accepts an MQTT 5 gateway.');
+$mqtt5Overview = $decode($mqtt5Manager->GetWorkspaceOverview());
+$check(count($mqtt5Overview['systems']) === 1 && $mqtt5Overview['systems'][0]['binding']['mqttParent'] === $mqtt5Parent, 'Central assignment retains the exact MQTT 5 parent identity.');
+$check(IPS\InstanceManager::getInstanceInterface($mqtt5Parent)->sent === [], 'Discovering and assigning MQTT 5 emits no MQTT.');
 
 echo "Connection discovery and checkbox setup passed.\n";

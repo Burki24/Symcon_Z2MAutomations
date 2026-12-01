@@ -115,7 +115,7 @@ trait SystemMigrationInspection
         { $source['issues'][] = SystemMigrationPreview::Issue($code); };
         if ($this->OwnershipMarker() !== []) $issue('owned');
         $parent = $source['mqttParent'] > 0 && IPS_InstanceExists($source['mqttParent']) ? IPS_GetInstance($source['mqttParent']) : null;
-        if (!in_array($parent['ModuleInfo']['ModuleID'] ?? '', [Z2MProtocol::MQTT_CLIENT, Z2MProtocol::MQTT_SERVER], true) || !SystemContract::Topic($source['baseTopic'])
+        if (!in_array($parent['ModuleInfo']['ModuleID'] ?? '', Z2MProtocol::MQTT_PARENTS, true) || !SystemContract::Topic($source['baseTopic'])
             || ($source['peerInstance'] !== 0 && ($source['peerInstance'] < 10000 || $source['peerInstance'] > 59999))
             || $settings[5] < 1 || $settings[5] > 120) $issue('invalid_binding');
         try {

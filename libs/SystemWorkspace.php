@@ -304,7 +304,7 @@ trait SystemWorkspace
             if ($instance['ModuleInfo']['ModuleID'] !== SystemContract::CONNECTION_MODULE) return null;
             $configuration = json_decode(IPS_GetConfiguration($id), true, 16, JSON_THROW_ON_ERROR);
             $parent = $instance['ConnectionID'];
-            if (!IPS_InstanceExists($parent) || !in_array(IPS_GetInstance($parent)['ModuleInfo']['ModuleID'], [Z2MProtocol::MQTT_CLIENT, Z2MProtocol::MQTT_SERVER], true)) return null;
+            if (!IPS_InstanceExists($parent) || !in_array(IPS_GetInstance($parent)['ModuleInfo']['ModuleID'], Z2MProtocol::MQTT_PARENTS, true)) return null;
             $binding = ['version' => SystemContract::VERSION, 'systemId' => $configuration['SystemID'] ?? null,
                 'sourceInstance'  => 0, 'connectionInstance' => $id, 'mqttParent' => $parent, 'baseTopic' => $configuration['BaseTopic'] ?? null,
                 'ownerInstance'   => $this->InstanceID, 'generation' => $configuration['Generation'] ?? null];

@@ -17,7 +17,8 @@ trait MQTTTransport
     {
         return $this->TraceModuleCall(__FUNCTION__, __LINE__, function ()
         {
-            return json_encode(['type' => 'connect', 'moduleIDs' => [Z2MProtocol::MQTT_CLIENT, Z2MProtocol::MQTT_SERVER]], JSON_THROW_ON_ERROR);
+            $this->DebugEvent('AKTION', 'Als MQTT-Gateway stehen der native MQTT Client, MQTT Server und MQTT 5 Client mit derselben PUBLISH-Datenschnittstelle zur Auswahl. Eine Verbindung wird hierdurch nicht geändert.');
+            return json_encode(['type' => 'connect', 'moduleIDs' => Z2MProtocol::MQTT_PARENTS], JSON_THROW_ON_ERROR);
         });
     }
 
@@ -318,11 +319,21 @@ trait MQTTTransport
         if ($this->workspaceEditorContext !== null) return $this->workspaceEditorContext['state'];
         $parent = $this->GetParentID();
         $scope = $this->TransportScope();
-        $connected = $this->ReadPropertyBoolean('Active') && $this->ValidConfiguration() && $this->HasParent()
-            && in_array(IPS_GetInstance($parent)['ModuleInfo']['ModuleID'], [Z2MProtocol::MQTT_CLIENT, Z2MProtocol::MQTT_SERVER], true)
+        $parentModule = $this->HasParent() ? IPS_GetInstance($parent)['ModuleInfo']['ModuleID'] : '';
+        $supported = in_array($parentModule, Z2MProtocol::MQTT_PARENTS, true);
+        $connected = $this->ReadPropertyBoolean('Active') && $this->ValidConfiguration() && $supported
             && $this->HasActiveParent();
         $cached = $this->GetBuffer('TransportState');
         $state = $cached === '' ? [] : json_decode($cached, true, 32, JSON_THROW_ON_ERROR);
+        if (($state['scope'] ?? null) !== $scope || ($state['mqttConnected'] ?? null) !== $connected) {
+            $this->DebugEvent(
+                'AKTION',
+                $supported
+                ? 'MQTT-Gateway unterstützt: nativer MQTT Client, MQTT Server oder MQTT 5 Client. Der Verbindungsstatus wird getrennt geprüft.'
+                : 'Kein unterstütztes MQTT-Gateway zugeordnet. Es wird keine MQTT-Anfrage gesendet.',
+                ['Gateway' => $parent, 'GatewayModul' => $parentModule, 'Unterstützt' => $supported, 'MQTTVerbunden' => $connected]
+            );
+        }
         if (($state['scope'] ?? null) !== $scope || (($state['mqttConnected'] ?? false) && !$connected)) {
             $cancelled = ($state['pending'] ?? null) !== null;
             $extensionCancelled = ($state['workflow'] ?? null) !== null;

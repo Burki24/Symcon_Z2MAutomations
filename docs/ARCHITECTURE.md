@@ -398,8 +398,12 @@ Beide Teile erhalten eigenen Implementierungscode in diesem Repository:
 
 Ein einzelnes Verwaltungsmodul ist der Einstieg. Weitere Module, Verbindungen
 und öffentliche Datenfluss-GUIDs werden erst bei konkretem Bedarf eingeführt.
-Das Modul verbindet sich direkt mit einem vorhandenen nativen Symcon MQTT Client
-oder MQTT Server. Es gibt keinen eigenen Broker-Client und keinen Zwischenweg
+Das Modul verbindet sich direkt mit einem vorhandenen nativen Symcon MQTT Client,
+MQTT Server oder dem MQTT 5 Client aus unserer Mosquitto-Library. Die gemeinsame
+Gateway-Liste in Z2MProtocol gilt für Auswahl, Transport, Systemzuordnung und
+Übernahmeprüfung. Alle drei Gateways verwenden denselben nativen HEX-PUBLISH-
+Datenvertrag; Zugangsdaten und Abonnements bleiben im Gateway. Es gibt keinen
+eigenen Broker-Client und keinen Zwischenweg
 über die separate Zigbee2MQTT-Gerätelibrary. Siehe
 [ADR 0002](adr/0002-use-native-symcon-mqtt.md) und [MQTT-Vertrag](MQTT.md).
 
