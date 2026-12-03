@@ -117,6 +117,8 @@ Veröffentlichungscommit zugeordnet; die automatische Versionierung bleibt maßg
 
 ## Fixes
 
+- Z2MConnection kann den **MQTT 5 Client** aus der eigenständigen Library **MQTT5Klient** als Gateway auswählen und verwenden. Der frühere MQTT 5 Client aus dem kombinierten Broker-Paket wird weiterhin unterstützt.
+
 - Browserdesigner und Kachel prüfen benötigte Partner-Gerätedaten vor einem
   Betriebsstopp. Bei fehlenden Daten wird nichts gestoppt oder übertragen;
   der Hinweis führt zum Aktualisieren im Partner-System. Die Prüfung erfasst

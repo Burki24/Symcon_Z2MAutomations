@@ -1,0 +1,14 @@
+{
+    "id": "{716F9DC4-D5C0-4EA9-9160-48284EF1B719}",
+    "name": "SyntheticMQTT5Klient",
+    "type": 2,
+    "vendor": "Test",
+    "parentRequirements": [],
+    "childRequirements": [
+        "{7F7632D9-FA40-4F38-8DEA-C83CD4325A32}"
+    ],
+    "implemented": [
+        "{043EA491-0325-4ADD-8FC2-A30C8EEB4D3F}"
+    ],
+    "prefix": "TSTK"
+}

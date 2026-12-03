@@ -11,7 +11,8 @@ final class Z2MProtocol
     public const MQTT_CLIENT = '{F7A0DD2E-7684-95C0-64C2-D2A9DC47577B}';
     public const MQTT_SERVER = '{C6D2AEB3-6E1F-4B2E-8E69-3A1A00246850}';
     public const MQTT5_CLIENT = '{7B0A22DD-3D1D-4812-A178-64F11B37A17D}';
-    public const MQTT_PARENTS = [self::MQTT_CLIENT, self::MQTT_SERVER, self::MQTT5_CLIENT];
+    public const MQTT5_STANDALONE_CLIENT = '{716F9DC4-D5C0-4EA9-9160-48284EF1B719}';
+    public const MQTT_PARENTS = [self::MQTT_CLIENT, self::MQTT_SERVER, self::MQTT5_CLIENT, self::MQTT5_STANDALONE_CLIENT];
     public const MQTT_TX = '{043EA491-0325-4ADD-8FC2-A30C8EEB4D3F}';
     public const MQTT_RX = '{7F7632D9-FA40-4F38-8DEA-C83CD4325A32}';
     public const TOPICS = ['bridge/state', 'bridge/info', 'bridge/extensions', 'bridge/response/health_check',

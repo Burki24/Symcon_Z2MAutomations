@@ -18,7 +18,7 @@ $decode = static fn (string $text): array => json_decode($text, true, 64, JSON_T
 $root = dirname(__DIR__);
 IPS\Kernel::reset();
 $library = $decode(file_get_contents($root . '/library.json'));
-foreach (['Z2MAutomations', 'Z2MConnection', 'tests/fixtures/MQTTClient', 'tests/fixtures/MQTTServer', 'tests/fixtures/MQTT5Client'] as $folder) IPS\ModuleLoader::loadSingleModule($root . '/' . $folder, $library['id']);
+foreach (['Z2MAutomations', 'Z2MConnection', 'tests/fixtures/MQTTClient', 'tests/fixtures/MQTTServer', 'tests/fixtures/MQTT5Klient'] as $folder) IPS\ModuleLoader::loadSingleModule($root . '/' . $folder, $library['id']);
 
 class DiscoveryManagerProbe extends Z2MAutomations
 {
@@ -171,7 +171,7 @@ $debug = implode(' ', $manager->debug);
 $check(str_contains($debug, 'Häkchenauswahl') && str_contains($debug, 'Angehakte') && !str_contains($debug, 'SYNTHETIC_DRAFT') && !str_contains($debug, 'Synthetic MQTT'), 'Debug explains discovery and selection without logging private draft or display names.');
 
 // A separate manager must discover and assign the MQTT 5 connection too.
-$mqtt5Parent = IPS_CreateInstance('{7B0A22DD-3D1D-4812-A178-64F11B37A17D}');
+$mqtt5Parent = IPS_CreateInstance('{716F9DC4-D5C0-4EA9-9160-48284EF1B719}');
 IPS_ApplyChanges($mqtt5Parent);
 $mqtt5Connection = IPS_CreateInstance(SystemContract::CONNECTION_MODULE);
 IPS_ConnectInstance($mqtt5Connection, $mqtt5Parent);

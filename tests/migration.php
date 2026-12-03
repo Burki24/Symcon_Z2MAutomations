@@ -13,7 +13,7 @@ set_error_handler(static function (int $severity, string $message, string $file,
 });
 $library = json_decode(file_get_contents($root . '/library.json'), true, 512, JSON_THROW_ON_ERROR);
 IPS\Kernel::reset();
-foreach (['Z2MAutomations', 'Z2MConnection', 'tests/fixtures/MQTTClient', 'tests/fixtures/MQTT5Client', 'tests/fixtures/Z2MDevice'] as $folder) IPS\ModuleLoader::loadSingleModule($root . '/' . $folder, $library['id']);
+foreach (['Z2MAutomations', 'Z2MConnection', 'tests/fixtures/MQTTClient', 'tests/fixtures/MQTT5Klient', 'tests/fixtures/Z2MDevice'] as $folder) IPS\ModuleLoader::loadSingleModule($root . '/' . $folder, $library['id']);
 
 use Z2MAutomations\SystemContract;
 use Z2MAutomations\WorkspaceState;
@@ -95,7 +95,7 @@ $scenario = static function (int $count) use (&$directories, $decode): array
     $directories[] = TakeoverProbe::$storage;
     $parentID = IPS_CreateInstance(Z2MProtocol::MQTT_CLIENT);
     IPS_ApplyChanges($parentID);
-    $mqtt5Parent = IPS_CreateInstance('{7B0A22DD-3D1D-4812-A178-64F11B37A17D}');
+    $mqtt5Parent = IPS_CreateInstance('{716F9DC4-D5C0-4EA9-9160-48284EF1B719}');
     IPS_ApplyChanges($mqtt5Parent);
     $managerID = IPS_CreateInstance(SystemContract::SOURCE_MODULE);
     $manager = IPS\InstanceManager::getInstanceInterface($managerID);

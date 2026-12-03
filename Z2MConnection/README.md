@@ -77,12 +77,13 @@ der zugeordneten Schnittstelle.
 | Vorhandener Aufbau | Schnittstelle für die Z2M-Verbindung |
 | --- | --- |
 | Zigbee2MQTT verwendet einen externen Broker, beispielsweise Mosquitto. | Den Symcon **MQTT Client** auswählen, der mit genau diesem Broker verbunden ist. |
-| Der externe Broker wird über unsere MQTT-5-Anbindung erreicht. | Den **MQTT 5 Client** auswählen. Dessen übergeordneter **MQTT 5 Socket** bleibt die I/O-Verbindung; der Socket wird nicht direkt mit Z2MConnection verbunden. |
+| Der externe Broker wird über **MQTT5Klient** erreicht. | Den **MQTT 5 Client** als Gateway auswählen. Dessen **MQTT 5 Socket** stellt die I/O-Verbindung zum Broker her. |
 | Zigbee2MQTT verwendet Symcon selbst als MQTT-Broker. | Den entsprechenden Symcon **MQTT Server** auswählen. |
 
 Serveradresse, Port, Benutzername, Passwort und Verschlüsselung werden in der
 jeweiligen MQTT-Anbindung eingestellt. Im Z2M-Verbindungsmodul sind dafür keine
-zusätzlichen Zugangsdaten nötig.
+zusätzlichen Zugangsdaten nötig. Der frühere **MQTT 5 Client** aus dem
+kombinierten Paket **Mosquitto Broker** kann ebenfalls als Gateway dienen.
 
 ### 4.2 Basistopic und Wartezeit einstellen
 

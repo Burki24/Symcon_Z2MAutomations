@@ -38,10 +38,11 @@ des [Empfängervertrags der Z2M-Erweiterung](EXTENSION_PROTOCOL.md).
 
 ## Symcon-Verbindung
 
-Unterstützte Gateways: nativer MQTT Client {F7A0DD2E-7684-95C0-64C2-D2A9DC47577B},
-MQTT Server {C6D2AEB3-6E1F-4B2E-8E69-3A1A00246850} und unser MQTT 5 Client
-{7B0A22DD-3D1D-4812-A178-64F11B37A17D}. Die gemeinsame Liste
-`Z2MProtocol::MQTT_PARENTS` schützt Gateway-Auswahl, Transportstatus,
+Unterstützte Gateways sind der native MQTT Client {F7A0DD2E-7684-95C0-64C2-D2A9DC47577B},
+der MQTT Server {C6D2AEB3-6E1F-4B2E-8E69-3A1A00246850}, der MQTT 5 Client
+aus **MQTT5Klient** {716F9DC4-D5C0-4EA9-9160-48284EF1B719} und der frühere
+MQTT 5 Client aus **Mosquitto Broker** {7B0A22DD-3D1D-4812-A178-64F11B37A17D}.
+Die gemeinsame Liste `Z2MProtocol::MQTT_PARENTS` gilt für Gateway-Auswahl, Transportstatus,
 Systemzuordnung und Übernahmeprüfung. Der MQTT 5 Socket ist dessen I/O,
 kein direktes Gateway für Z2MConnection. Der MQTT 5 Client muss die benötigten
 Z2M-Topics abonniert haben; die Library ändert keine Gateway-Einstellungen.
