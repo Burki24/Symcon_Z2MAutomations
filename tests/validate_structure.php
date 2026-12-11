@@ -64,8 +64,10 @@ foreach ($modules as $path) {
         if (($field['type'] ?? '') === 'ExpansionPanel') {
             $check(!isset($field['width']), 'Panels must use the available console width');
         }
-        $caption = $field['caption'] ?? $field['popup']['caption'] ?? '';
-        $check(isset($translations[$caption]), 'German form translation: ' . $caption);
+        $caption = $field['caption'] ?? $field['popup']['caption'] ?? null;
+        if ($caption !== null) {
+            $check(isset($translations[$caption]), 'German form translation: ' . $caption);
+        }
         if (isset($field['confirm'])) {
             $check(isset($translations[$field['confirm']]), 'German confirmation translation');
         }

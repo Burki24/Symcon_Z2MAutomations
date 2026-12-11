@@ -12,8 +12,12 @@ validateCatalogs(catalogs);
 const messages = JSON.parse(readFileSync(new URL('locales/messages.json', base), 'utf8'));
 for (const module of ['Z2MAutomations', 'Z2MConnection']) {
     const native = JSON.parse(readFileSync(new URL('../' + module + '/locale.json', import.meta.url), 'utf8'));
+    const form = JSON.parse(readFileSync(new URL('../' + module + '/form.json', import.meta.url), 'utf8'));
+    // The donation section is rendered by the Symcon console and is never sent to the shared designer.
+    const donation = form.actions.find(item => item.name === 'PayPalDonation');
+    const donationCaptions = new Set(donation?.items.map(item => item.caption));
     for (const [english, german] of Object.entries(native.translations.de)) {
-        if (!english || !german || typeof german !== 'string') continue;
+        if (!english || !german || typeof german !== 'string' || donationCaptions.has(english)) continue;
         const key = 'server.' + createHash('sha256').update(english).digest('hex').slice(0, 16);
         assert.ok(Object.hasOwn(catalogs.en, key), 'Update the canonical shared catalog: ' + key);
         assert.deepEqual(messages[key], [german, english], 'Update the shared native presentation template: ' + key);

@@ -241,13 +241,18 @@ class Z2MAutomations extends IPSModuleStrict
     {
         return $this->TraceModuleCall(__FUNCTION__, __LINE__, function ()
         {
+            $form = $this->LoadConfigurationForm();
+            $donationSection = array_column($form['actions'], null, 'name')['PayPalDonation'];
             try {
-                if ($this->WorkspaceMode() || ($this->ReadAttributeString('EditorDraft') === '' && $this->ReadAttributeString('YamlDraft') === '' && $this->GetParentID() === 0)) return $this->WorkspaceConfigurationForm();
+                if ($this->WorkspaceMode() || ($this->ReadAttributeString('EditorDraft') === '' && $this->ReadAttributeString('YamlDraft') === '' && $this->GetParentID() === 0)) {
+                    $workspaceForm = $this->WorkspaceConfigurationForm();
+                    $workspaceForm['actions'][] = $donationSection;
+                    return $this->EncodeConfigurationForm($workspaceForm);
+                }
             } catch (\Throwable $exception) {
                 $failure = json_decode($this->WorkspaceFailure($exception), true, 16, JSON_THROW_ON_ERROR);
-                return $this->EncodeConfigurationForm(['elements' => [['type' => 'Label', 'caption' => $failure['message']]], 'actions' => []]);
+                return $this->EncodeConfigurationForm(['elements' => [['type' => 'Label', 'caption' => $failure['message']]], 'actions' => [$donationSection]]);
             }
-            $form = $this->LoadConfigurationForm();
             $state = $this->WithTransportLock(function (): array
             {
                 $state = $this->RefreshState();

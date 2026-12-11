@@ -8,6 +8,7 @@ Veröffentlichungscommit zugeordnet; die automatische Versionierung bleibt maßg
 
 ## Neu
 
+- Unter **Spenden / Schenkung** öffnet das PayPal-Logo in jeder Instanzkonfiguration die PayPal.Me-Seite des Autors.
 - Z2MConnection unterstützt zusätzlich unseren **MQTT 5 Client** als Gateway.
   Auswahl, Transportstatus, zentrale Systemzuordnung und Übernahmevorschau
   verwenden dieselbe Liste unterstützter Gateways. Der vorhandene

@@ -897,3 +897,7 @@ Funktionen bisheriger Einzelinstanzen sind in deren
 ## 14. Lizenz
 
 [PolyForm Noncommercial License 1.0.0](../LICENSE).
+
+## Spenden
+
+In der Instanzkonfiguration öffnet das PayPal-Logo unter **Spenden / Schenkung** die PayPal.Me-Seite des Autors.

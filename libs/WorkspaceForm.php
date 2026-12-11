@@ -130,12 +130,12 @@ trait WorkspaceForm
         );
         return ['rows' => $rows, 'availability' => $availability, 'fingerprint' => WorkspaceState::Fingerprint($identities)];
     }
-    private function WorkspaceConfigurationForm(): string
+    private function WorkspaceConfigurationForm(): array
     {
         $setup = json_decode($this->GetWorkspaceSetupStatus(), true, 32, JSON_THROW_ON_ERROR);
-        if (!$setup['ok']) return $this->EncodeConfigurationForm(['elements' => [], 'actions' => [['type' => 'Label', 'caption' => $setup['message']]]]);
+        if (!$setup['ok']) return ['elements' => [], 'actions' => [['type' => 'Label', 'caption' => $setup['message']]]];
         $state = $this->ReadWorkspace();
-        if ($this->WorkspaceSetupLocked()) return $this->EncodeConfigurationForm(['elements' => [], 'actions' => [$this->WorkspaceSetupPanel($state['systems'][$setup['setup']['systemId']], $setup['setup'])]]);
+        if ($this->WorkspaceSetupLocked()) return ['elements' => [], 'actions' => [$this->WorkspaceSetupPanel($state['systems'][$setup['setup']['systemId']], $setup['setup'])]];
         if ($state['selectedSystem'] !== '') {
             $this->SyncWorkspaceTransfer($state['selectedSystem']);
             $state = $this->ReadWorkspace();
@@ -166,7 +166,7 @@ trait WorkspaceForm
         ];
         if ($state['systems'] === []) {
             $actions[] = ['type' => 'Label', 'caption' => 'Noch kein System zugeordnet. Bitte oben die gewünschten Verbindungen anhaken und die Systemzuordnung übernehmen. Vorhandene Einzelentwürfe bleiben bis zur gesicherten Übernahme erhalten.'];
-            return $this->EncodeConfigurationForm(['elements' => [], 'actions' => $actions]);
+            return ['elements' => [], 'actions' => $actions];
         }
         $id = $state['selectedSystem'];
         $record = $state['systems'][$id];
@@ -235,7 +235,7 @@ trait WorkspaceForm
         $this->UpdateWorkspaceRuntimeDisplay($id, $runtime);
         $this->UpdateWorkspaceTransferDisplay($id, $transfer);
         $this->DebugEvent('AKTION', 'Gemeinsames Formular mit eindeutig ausgewähltem Systementwurf aufgebaut. Kein Gatewaywechsel und keine Übertragung.', ['Systembezug' => $id, 'Systeme' => count($options)]);
-        return $this->EncodeConfigurationForm(['elements' => [], 'actions' => $actions]);
+        return ['elements' => [], 'actions' => $actions];
     }
 
     /** Transform only our trusted callback source, never PHP submitted by a client. */

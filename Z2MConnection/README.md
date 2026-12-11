@@ -813,3 +813,7 @@ abgeglichen; das neuere Clientargument `-o` wird nicht benötigt.
 ## 9. Lizenz
 
 [PolyForm Noncommercial License 1.0.0](../LICENSE).
+
+## Spenden
+
+In der Instanzkonfiguration öffnet das PayPal-Logo unter **Spenden / Schenkung** die PayPal.Me-Seite des Autors.
