@@ -118,6 +118,9 @@ Veröffentlichungscommit zugeordnet; die automatische Versionierung bleibt maßg
 
 ## Fixes
 
+- Im Designer haben die Netzwerkzeilen einen gleichmäßigen Rahmen. Statustexte,
+  Farben und die Position der Schaltflächen bleiben erhalten.
+
 - Z2MConnection kann den **MQTT 5 Client** aus der eigenständigen Library **MQTT5Klient** als Gateway auswählen und verwenden. Der frühere MQTT 5 Client aus dem kombinierten Broker-Paket wird weiterhin unterstützt.
 
 - Browserdesigner und Kachel prüfen benötigte Partner-Gerätedaten vor einem
