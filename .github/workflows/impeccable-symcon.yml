@@ -1,0 +1,59 @@
+name: Impeccable · Symcon tile
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - 'Z2MAutomations/visualization/tile.html'
+      - 'Z2MAutomations/visualization/tile.css'
+      - 'Z2MAutomations/visualization/tile.js'
+      - '.github/workflows/impeccable-symcon.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: Review Symcon tile (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - name: Check out the triggering commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.20.0'
+          package-manager-cache: false
+      - name: Review only the local UI sources
+        shell: bash
+        timeout-minutes: 3
+        env:
+          DO_NOT_TRACK: '1'
+        run: |
+          set -euo pipefail
+          # The shared designer and desktop renderer are reviewed in Z2M-Automations.
+          files=(
+            'Z2MAutomations/visualization/tile.html'
+            'Z2MAutomations/visualization/tile.css'
+            'Z2MAutomations/visualization/tile.js'
+          )
+          for file in "${files[@]}"; do
+            if [[ ! -s "$file" || -L "$file" ]]; then
+              echo "::error::Missing, empty or linked UI source: $file"
+              exit 1
+            fi
+          done
+          tools="$(mktemp -d "$RUNNER_TEMP/impeccable.XXXXXXXX")"
+          npm install --prefix "$tools" --no-save --ignore-scripts --no-audit --no-fund impeccable@4.13.8
+          status=0
+          node "$tools/node_modules/impeccable/cli/bin/cli.js" detect --github "${files[@]}" || status=$?
+          case "$status" in
+            0) echo "Impeccable found no issues." ;;
+            2) echo "Review the UI annotations. Findings are advisory." ;;
+            *) echo "::error::Impeccable scan failed (exit $status)." ; exit "$status" ;;
+          esac
