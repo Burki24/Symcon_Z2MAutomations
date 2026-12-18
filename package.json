@@ -8,6 +8,7 @@
         "node": ">=22.2"
     },
     "scripts": {
+        "audit:dependencies": "npm audit --include=dev --audit-level=moderate",
         "build:extension": "node tests/build-extension.mjs",
         "check:extension": "node tests/build-extension.mjs --check",
         "pretest": "node tests/build-extension.mjs --check && node tests/build-locales.mjs --check",

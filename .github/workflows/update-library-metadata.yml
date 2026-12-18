@@ -44,6 +44,8 @@ jobs:
           cache: npm
       - name: Install pinned test dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Audit npm test dependencies
+        run: npm run audit:dependencies
       - name: Run shared module tests before versioning
         uses: Burki24/Symcon_ModuleCI/php-tests@main
         with:
