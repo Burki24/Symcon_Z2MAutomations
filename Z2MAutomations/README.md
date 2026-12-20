@@ -481,6 +481,12 @@ Die drei Schritte haben unterschiedliche Auswirkungen:
    Auf **Übertragung und gespeicherter Stand wurden von Z2M bestätigt** warten.
 5. Soll die neue Fassung laufen, anschließend im Bereich **Betrieb** aktivieren.
 
+Für die geführte Übertragung stehen ab der Bestätigung zwei Minuten zur
+Verfügung. Danach sendet der Designer keine neuen Befehle mehr. Ein bereits
+gesendeter Speicherauftrag kann trotzdem erfolgreich sein. Bei unklarer
+Rückmeldung zuerst den Status aktualisieren und den gespeicherten Stand sowie
+den Betrieb prüfen. Ein gestopptes System kann weiterhin gestoppt sein.
+
 Eine gespeicherte Wiederanlaufoption verhindert die Übermittlung nicht: Der
 bestätigte Stopp verhindert den automatischen Wiederanlauf, während die
 persönliche Einstellung für eine spätere Aktivierung erhalten bleibt.

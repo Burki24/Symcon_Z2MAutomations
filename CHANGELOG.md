@@ -118,6 +118,9 @@ Veröffentlichungscommit zugeordnet; die automatische Versionierung bleibt maßg
 
 ## Fixes
 
+- Der Designer startet nach Ablauf der zweiminütigen Übertragungsfrist
+  keinen weiteren Befehl, auch wenn eine Prüfung erst danach erfolgreich
+  zurückkommt. Bereits bestätigte Speicherungen bleiben erhalten.
 - Im Designer haben die Netzwerkzeilen einen gleichmäßigen Rahmen. Statustexte,
   Farben und die Position der Schaltflächen bleiben erhalten.
 

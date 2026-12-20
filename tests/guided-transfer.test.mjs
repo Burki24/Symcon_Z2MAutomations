@@ -107,6 +107,20 @@ test('a failed validation never sends store and a lost store acknowledgement is 
     assert.equal(lost.calls.filter(action => action === 'store').length, 1);
 });
 
+test('a late successful validation cannot stop the receiver or store a draft', async () => {
+    const {options, calls} = fixture();
+    let clock = 0;
+    options.now = () => clock;
+    const transfer = options.transfer;
+    options.transfer = async (...args) => {
+        const result = await transfer(...args);
+        clock = 120000;
+        return result;
+    };
+    await assert.rejects(runGuidedTransfer(options));
+    assert.deepEqual(calls, ['status', 'validate']);
+});
+
 test('pending operation is observed with cached reads and expires without replay', async () => {
     const {options, calls} = fixture(); let clock = 0;
     options.timeout = 100; options.now = () => clock; options.wait = async () => { clock += 60; };

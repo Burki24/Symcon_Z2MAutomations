@@ -1,14 +1,14 @@
 {
     "format": 1,
     "name": "@z2ma/designer",
-    "version": "0.152.0",
+    "version": "0.158.0",
     "source": "https://github.com/Burki24/Z2M-Automations",
     "origin": {
         "repository": "https://github.com/Burki24/Symcon_Z2MAutomations",
         "commit": "cd5cfc33c921365c69814078238444c3ea7d5ac5"
     },
     "license": "PolyForm-Noncommercial-1.0.0",
-    "content": "d2f4d4be755f493f14ece2c7f6ae5e203712379fe694fc61e4758b0da463e9c7",
+    "content": "0d03baaa4072f0f92cf9192cb3a5e6fdf07ec276757d6faf66f6a0f1e8c8b43b",
     "assets": {
         "access.js": "d70817675bc4a9e16fa0dfcb175ff201b20aef097b5df4cfbb637b24b3e2e901",
         "action-order.js": "548200e563d1c63410c65742c1c6b4159cbce64c86000b28ef86c78b842d6ba0",
@@ -43,7 +43,7 @@
         "runtime.js": "657457ff5a6f69687470a976ca30bdaad7e45176eb108ff107c6b996ed904825",
         "startup.js": "0a44cf8b5cb7d7ef1f327ddde602779c03eea6787880be6ef92ef2ded3984818",
         "symcon-workspace.js": "40a452891e296db7e2f163cd3c7c7775ddf5f664a7ccbc0879aeaa7124e44cba",
-        "transfer.js": "705d5e71ff72336f770d3cedec74e0b1c72d3e018e4e76f36ae368e0a334ee5e",
+        "transfer.js": "1aa7f256f29783db58ac12148ec04ba7e9ef6dec1f96297761c8990886a9d61c",
         "transport.js": "cef435a52f0c34d581bacc1f245c2b37fc02220d72318021598e15a184d151f4",
         "validation-feedback.js": "538c7c892a071dfc4fc86cac992a6a5d9f9413fcb38d3691c9bc58ea34674b34",
         "workspace.js": "966f07e9d224ffe4cc594dad92856b4caa8460e588c5aaa97ce6db5a89d4d53c"
