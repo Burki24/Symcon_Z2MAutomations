@@ -4064,7 +4064,8 @@ Die beiden ersten Befehle verwenden die offizielle StylePHP-Konfiguration.
 Der unveränderte StylePHP-JSON-Checker durchsucht rekursiv auch node_modules;
 seine Vollprüfung erfolgt deshalb in einem Checkout ohne installierte Node-
 Abhängigkeiten. CI hält Style- und Testjob entsprechend getrennt.
-CI nutzt Symcon_ModuleCI v1.0.0 für StylePHP und PHP-Tests. Zusätzlich läuft
+Die CI nutzt `Symcon_ModuleCI/style@v1.2.0` für StylePHP und
+`Symcon_ModuleCI/php-tests@main` für PHP-Tests. Zusätzlich läuft
 php-cs-fixer explizit im Prüfmodus mit festgelegter Werkzeugversion.
 
 tests/run.php umfasst Strukturprüfung, Helper-Integrität, Instanzerstellung,

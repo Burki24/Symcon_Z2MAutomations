@@ -19,7 +19,7 @@ jobs:
         with:
           submodules: recursive
       - name: Run shared style check
-        uses: Burki24/Symcon_ModuleCI/style@v1.0.0
+        uses: Burki24/Symcon_ModuleCI/style@v1.2.0
       - name: Set up PHP and PHP CS Fixer
         uses: shivammathur/setup-php@v2
         with:
