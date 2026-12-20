@@ -47,13 +47,13 @@ jobs:
       - name: Audit npm test dependencies
         run: npm run audit:dependencies
       - name: Run shared module tests before versioning
-        uses: Burki24/Symcon_ModuleCI/php-tests@main
+        uses: Burki24/Symcon_ModuleCI/php-tests@v1.2.0
         with:
           php-version: '8.5'
           test-command: php tests/run.php
       - name: Determine and update library metadata
         id: metadata
-        uses: Burki24/Symcon_ModuleCI/library-metadata@main
+        uses: Burki24/Symcon_ModuleCI/library-metadata@v1.2.0
         with:
           source-sha: ${{ github.sha }}
           before-sha: ${{ github.event.before }}

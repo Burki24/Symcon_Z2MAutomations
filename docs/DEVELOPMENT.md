@@ -276,7 +276,7 @@ Keine neue npm-Abhängigkeit, keine Änderung am Erweiterungsartefakt.
 
 Startversion ist auf Benutzerauftrag `0.161`. Der Workflow
 `update-library-metadata.yml` läuft ausschließlich nach Pushes auf `dev` und
-verwendet `Burki24/Symcon_ModuleCI/library-metadata@main`. Keine lokale Kopie
+verwendet `Burki24/Symcon_ModuleCI/library-metadata@v1.2.0`. Keine lokale Kopie
 der Versionslogik; passende Laufzeit-Helper werden dafür nicht benötigt.
 
 Vor der Berechnung laufen die vollständigen Offline-Tests. Je Quellcommit im
@@ -4065,7 +4065,7 @@ Der unveränderte StylePHP-JSON-Checker durchsucht rekursiv auch node_modules;
 seine Vollprüfung erfolgt deshalb in einem Checkout ohne installierte Node-
 Abhängigkeiten. CI hält Style- und Testjob entsprechend getrennt.
 Die CI nutzt `Symcon_ModuleCI/style@v1.2.0` für StylePHP und
-`Symcon_ModuleCI/php-tests@main` für PHP-Tests. Zusätzlich läuft
+`Symcon_ModuleCI/php-tests@v1.2.0` für PHP-Tests. Zusätzlich läuft
 php-cs-fixer explizit im Prüfmodus mit festgelegter Werkzeugversion.
 
 tests/run.php umfasst Strukturprüfung, Helper-Integrität, Instanzerstellung,
