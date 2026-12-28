@@ -13,7 +13,7 @@ Architekturentscheidung: [ADR 0034](adr/0034-desktop-windows-linux-and-localizat
 | --- | --- |
 | Produkt | Z2M-Automations |
 | Plattformangaben | Z2M-Automations für Windows beziehungsweise für Linux |
-| Neues Repository | Z2M-Automations; vorgeschlagener lokaler Pfad `E:\git\Z2M-Automations` |
+| Neues Repository | `Z2M-Automations` im Nachbarordner `../Z2M-Automations` |
 | Entwicklung | Gemeinsamer dauerhafter `dev`; `main` für geprüfte Veröffentlichungsstände |
 | Windows-Ziel | Windows 11, x64 als erste geplante Referenz |
 | Linux-Ziel | Ubuntu Desktop LTS, x64; zunächst 24.04 LTS als Build-/Testbasis, 26.04 LTS als zusätzlicher geplanter Abnahmelauf |

@@ -22,7 +22,7 @@ erreichbar (404). Das reserviert keinen Namen; bei der Durchführung erneut prü
 | `Z2MAutomations/module.json`, `Z2MConnection/module.json` | Dokumentationslinks auf den neuen Repositorynamen gesetzt; Dokumentationsbranch weiterhin `dev`. |
 | `README.md` | Beide Actions-Badges samt Zielseiten und Installationslink angepasst; Badgebranch weiterhin `main`. |
 | `docs/BETA_ABNAHME.md` | Vorbereitete Store-Git-URL und Links zu den bestehenden CI-Läufen angepasst; Lauf-IDs und Nachweise erhalten. |
-| `PROJECT_CONTEXT.md`, `docs/DESKTOP_PLAN.md`, ADR 0034 | Bestätigte Produktaufteilung und App-Name übernommen. Vorgeschlagener neuer App-Arbeitsordner: `E:\git\Z2M-Automations`. |
+| `PROJECT_CONTEXT.md`, `docs/DESKTOP_PLAN.md`, ADR 0034 | Bestätigte Produktaufteilung und App-Name übernommen. Als benachbarter App-Ordner ist `../Z2M-Automations` vorgesehen. |
 | `Symcon_ModuleHelper/.github/helper-consumers.json` | Genau den bestehenden Consumer auf `Burki24/Symcon_Z2MAutomations` geändert, Zielbranch weiterhin `dev`. |
 | `Symcon_ModuleHelper/HELPER_SYNC_SETUP.md` | Consumername und Reihenfolge der Freigabe ergänzt. |
 | Lokales Git-Remote `origin` | Noch unverändert auf `https://github.com/Burki24/Z2MAutomations.git`; erst nach der GitHub-Umbenennung umstellen. |
@@ -50,7 +50,7 @@ namegebundene URL in den übrigen geprüften Repositories gefunden.
 - `.helper-sync.json`, unverändertes `libs/helper` samt Manifest, `.gitmodules`
   und die fremden StylePHP-/SymconStubs-Quellen. Der private npm-Paketname ist
   keine Repositoryadresse und wird nicht für die App umgedeutet.
-- Lokaler Ordner `E:\git\Z2MAutomations` und Projektzuordnung. Eine spätere
+- Damaliger lokaler Ordner `Z2MAutomations` und Projektzuordnung. Eine spätere
   Ordnerumbenennung ist optional und getrennt von der GitHub-Umbenennung zu behandeln.
 
 ## Durchführung in dieser Reihenfolge
