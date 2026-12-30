@@ -27,6 +27,9 @@
         },
         "HttpResponseHelper": {
             "target": "libs/helper/HttpResponseHelper.php"
+        },
+        "VisualizationThemeConfigurationHelper": {
+            "target": "libs/helper/VisualizationThemeConfigurationHelper.php"
         }
     }
 }
