@@ -40,6 +40,8 @@ $check(
     str_contains($confirmedStoredFields['ValidationInfo']['caption'], 'already stored') && !str_contains($confirmedStoredFields['ValidationInfo']['caption'], 'No current'),
     'The saved unchanged draft is recognised even though its one-use validation receipt was consumed'
 );
+// Release both large form snapshots before testing subsequent confirmations.
+unset($pendingStoredFields, $confirmedStoredFields);
 $idempotentStatus = array_replace($afterStoredStatus, ['executing' => true, 'active_revision' => 3, 'active_checksum' => hash('sha256', $source), 'mesh_ready' => true, 'resume_status' => 'armed']);
 $controlled->ValidateYaml($source);
 $replyStatus($idempotentStatus);

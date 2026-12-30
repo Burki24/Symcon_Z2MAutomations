@@ -767,6 +767,8 @@ richten sich nach dem Symcon-Client. **Status aktualisieren** liest den vorhande
 Modulstand. **Zugang erneuern** verlängert den Zugang, ohne offene Eingaben oder
 die Systemauswahl zu verwerfen.
 
+Im **Kacheldesigner** der Instanz kannst du eigene Kachelfarben einschalten. **Text** färbt Status, Schaltflächentext und Ränder. **Hintergrund** gilt für die äußere Kachel. **Akzent** markiert die per Tastatur fokussierte Schaltfläche. Unveränderte Farben folgen weiterhin Symcon. Nach dem Ausschalten verwendet die gesamte Leiste wieder die Symcon-Farben. Die Farbwahl des eingebetteten Automationseditors bleibt davon unabhängig. Bei sehr großen Einzelinstanz-Formularen erscheint die Farblegende ohne Beispielbild, damit alle Geräteoptionen verfügbar bleiben.
+
 Die normale Kachel ist unter Symcon 9.0 verfügbar. **Kachel vergrößern** verwendet
 ab Symcon 9.1 dessen native HTML-Großansicht. Vor dem Vergrößern offene Dialoge
 übernehmen oder schließen. Für Symcon 9.0 die Kachel im Layout ausreichend groß einstellen.

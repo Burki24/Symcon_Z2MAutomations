@@ -217,6 +217,23 @@ $b = $systems[1];
 require __DIR__ . '/workspace-permissions.inc.php';
 $legacyAttributes = $manager->LocalAttributes();
 $form = $manager->GetConfigurationForm();
+$tileShell = $manager->GetVisualizationTile();
+$tileBefore = $manager->RawWorkspace();
+$tileMqtt = count($parent->sent);
+$check(str_contains($form, 'TileDesignerColorGuide') && substr_count($form, '"SelectColor"') === 3, 'Only native toolbar roles appear in the color guide');
+IPS_SetProperty($managerID, 'VisualizationThemeUseCustomColors', true);
+IPS_ApplyChanges($managerID);
+$check($manager->GetVisualizationTile() === $tileShell, 'Default roles inherit the original host colors');
+foreach (['Text' => 0x112233, 'Background' => 0xFDFDFD, 'Accent' => 0x0055BB, 'Danger' => 0x993311] as $role => $color) {
+    IPS_SetProperty($managerID, 'VisualizationTheme' . $role . 'Color', $color);
+}
+IPS_ApplyChanges($managerID);
+$tileOverride = "\nbody{--content-color:#112233;--card-color:#FDFDFD;--accent-color:#0055BB}";
+$check($manager->GetVisualizationTile() === str_replace('</style>', $tileOverride . '</style>', $tileShell), 'Only body colors change, keeping root tokens, iframe and scripts intact');
+IPS_SetProperty($managerID, 'VisualizationThemeUseCustomColors', false);
+IPS_ApplyChanges($managerID);
+$check($manager->GetVisualizationTile() === $tileShell, 'Disabling custom colors restores the native shell');
+$check($manager->RawWorkspace() === $tileBefore && count($parent->sent) === $tileMqtt, 'Configuring the tile preserves workspace and transport');
 $check(str_contains($form, 'WorkspaceSystem') && str_contains($form, 'WorkspaceEditorAction'), 'Native form exposes system selection and scoped editor callbacks');
 $check(!str_contains($form, 'Z2MA_StartAutomations'), 'No legacy runtime button is routed through a manager');
 $dataA = $decode($manager->GetDesignerData());

@@ -97,6 +97,9 @@ if (!$module->InspectEditorActions(json_encode($compoundRows), 'edit')) {
 }
 $compoundForm = $module->GetConfigurationForm();
 $compoundBytes = strlen(json_encode($compoundForm, JSON_THROW_ON_ERROR));
+if (!str_contains($compoundForm, 'TileDesignerGuide') || substr_count($compoundForm, '"SelectColor"') !== 3) {
+    throw new RuntimeException('Large forms must retain the color controls and text guide.');
+}
 if ($compoundBytes >= 750 * 1024 || !str_contains($compoundForm, $compoundRows[15]['Choice'])) {
     throw new RuntimeException('Multi-property selections must retain their options within the native form budget: ' . $compoundBytes . ' bytes; final option present: ' . (str_contains($compoundForm, $compoundRows[15]['Choice']) ? 'yes' : 'no'));
 }

@@ -13,11 +13,23 @@ const messages = JSON.parse(readFileSync(new URL('locales/messages.json', base),
 for (const module of ['Z2MAutomations', 'Z2MConnection']) {
     const native = JSON.parse(readFileSync(new URL('../' + module + '/locale.json', import.meta.url), 'utf8'));
     const form = JSON.parse(readFileSync(new URL('../' + module + '/form.json', import.meta.url), 'utf8'));
-    // The donation section is rendered by the Symcon console and is never sent to the shared designer.
+    // Donation and tile controls are rendered only in the native console.
     const donation = form.actions.find(item => item.name === 'PayPalDonation');
-    const donationCaptions = new Set(donation?.items.map(item => item.caption));
+    const nativeOnly = new Set(donation?.items.map(item => item.caption));
+    if (module === 'Z2MAutomations') {
+        for (const caption of [
+            'Tile designer',
+            'Status messages, button labels and borders',
+            'Background of the outer tile',
+            'Keyboard focus around a button',
+            'Only the outer tile changes. The embedded editor keeps its own theme.'
+        ]) {
+            assert.ok(native.translations.de[caption], 'Missing German tile caption: ' + caption);
+            nativeOnly.add(caption);
+        }
+    }
     for (const [english, german] of Object.entries(native.translations.de)) {
-        if (!english || !german || typeof german !== 'string' || donationCaptions.has(english)) continue;
+        if (!english || !german || typeof german !== 'string' || nativeOnly.has(english)) continue;
         const key = 'server.' + createHash('sha256').update(english).digest('hex').slice(0, 16);
         assert.ok(Object.hasOwn(catalogs.en, key), 'Update the canonical shared catalog: ' + key);
         assert.deepEqual(messages[key], [german, english], 'Update the shared native presentation template: ' + key);

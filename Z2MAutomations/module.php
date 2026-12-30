@@ -8,6 +8,9 @@ require_once __DIR__ . '/../libs/helper/VariablePresentationHelper.php';
 require_once __DIR__ . '/../libs/helper/ConfigurationFormHelper.php';
 require_once __DIR__ . '/../libs/helper/DebugFlowHelper.php';
 require_once __DIR__ . '/../libs/helper/VisualizationAssetHelper.php';
+if (!trait_exists(Burki24\SymconModuleHelper\VisualizationThemeConfigurationHelper::class, false)) {
+    require_once __DIR__ . '/../libs/helper/VisualizationThemeConfigurationHelper.php';
+}
 require_once __DIR__ . '/../libs/helper/HttpResponseHelper.php';
 require_once __DIR__ . '/../libs/AutomationDesigner.php';
 require_once __DIR__ . '/../libs/DesignerEmbedding.php';
@@ -76,6 +79,7 @@ class Z2MAutomations extends IPSModuleStrict
     use Burki24\SymconModuleHelper\ConfigurationFormHelper;
     use Burki24\SymconModuleHelper\DebugFlowHelper;
     use Burki24\SymconModuleHelper\VisualizationAssetHelper;
+    use Burki24\SymconModuleHelper\VisualizationThemeConfigurationHelper;
     use Burki24\SymconModuleHelper\HttpResponseHelper;
     use Z2MAutomations\AutomationDesigner;
     use Z2MAutomations\DesignerEmbedding;
@@ -133,6 +137,7 @@ class Z2MAutomations extends IPSModuleStrict
         $this->TraceModuleCall(__FUNCTION__, __LINE__, function (): void
         {
             parent::Create();
+            $this->RegisterVisualizationThemeProperties();
             $this->SetVisualizationType($this->DesignerVisualizationType());
             $this->SetBuffer('ModulePropertiesReady', '');
             $this->SetReceiveDataFilter(Z2MProtocol::BLOCK_RECEIVE_FILTER);
@@ -294,7 +299,14 @@ class Z2MAutomations extends IPSModuleStrict
             $this->FillReusableSequenceForm($form);
             $this->FillEditorWorkForm($form, $state);
             $this->QueueAutomaticStatusRefresh('Formular geöffnet');
-            return $this->EncodeConfigurationForm($form);
+            $form['elements'][] = $this->TileDesignerPanel();
+            $encoded = $this->EncodeConfigurationForm($form);
+            // The console transports the legacy form as a JSON string. Preserve all device choices.
+            if (strlen(json_encode($encoded, JSON_THROW_ON_ERROR)) >= 750 * 1024) {
+                $form['elements'][array_key_last($form['elements'])] = $this->TileDesignerPanel(false);
+                return $this->EncodeConfigurationForm($form);
+            }
+            return $encoded;
         });
     }
 

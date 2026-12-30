@@ -10,6 +10,13 @@ use Throwable;
 /** One access contract for the native tile and the existing browser designer. */
 trait DesignerEmbedding
 {
+    protected const TILE_DESIGNER_AREAS = [
+        'Text'       => [96, 68, 'Status messages, button labels and borders'],
+        'Background' => [425, 42, 'Background of the outer tile'],
+        'Accent'     => [295, 88, 'Keyboard focus around a button']
+    ];
+
+    /** Render the native shell without changing the shared designer package. */
     public function GetVisualizationTile(): string
     {
         return $this->TraceModuleCall(__FUNCTION__, __LINE__, function (): string
@@ -18,7 +25,7 @@ trait DesignerEmbedding
             $this->DebugEvent('AKTION', 'Vollständigen Designer als Symcon-Kachel vorbereitet. Eigener eingebetteter Arbeitsbereich verwendet die Kachelgröße und Symcons Darstellung; keine Z2M-Anfrage.');
             return str_replace(
                 ['/* TILE_STYLE */', '/* TILE_ORIGIN */', '/* TILE_INTERACTION */', '/* TILE_SCRIPT */', '/* TILE_BOOTSTRAP */'],
-                [$this->VisualizationAsset('tile.css'), $this->VisualizationHTTPOriginScript(), $this->VisualizationInteractionScript(), $this->VisualizationAsset('tile.js'),
+                [$this->DesignerTileCSS(), $this->VisualizationHTTPOriginScript(), $this->VisualizationInteractionScript(), $this->VisualizationAsset('tile.js'),
                     json_encode(['version' => 1, 'objectId' => $this->InstanceID, 'canMaximize' => $this->DesignerVisualizationType() === 2, 'path' => '/hook/' . $this->DesignerHookName() . '/index.html'], JSON_THROW_ON_ERROR | JSON_HEX_TAG)],
                 $html
             );
@@ -55,6 +62,37 @@ trait DesignerEmbedding
                     : 'Kachelstatus aus vorhandenen Moduldaten als JSON-Text an Symcon übergeben. Keine Z2M-Abfrage und kein Systemwechsel im nativen Editor.', ['Systeme' => count($state['systems']), 'AusgabeBytes' => strlen($payload)]);
             }
         });
+    }
+
+    private function TileDesignerPanel(bool $illustrated = true): array
+    {
+        $style = $this->VisualizationThemeFormItems('220px');
+        $drawing = '<rect x="20" y="24" width="428" height="270" rx="12" fill="#eef3f8"/>'
+            . '<path d="M44 68h102M194 68h67M324 68h66" stroke="#30455b" stroke-width="7"/>'
+            . '<g fill="none" stroke="#30455b" stroke-width="2"><rect x="170" y="49" width="115" height="38" rx="6"/>'
+            . '<rect x="300" y="49" width="115" height="38" rx="6"/></g>'
+            . '<rect x="295" y="44" width="125" height="48" rx="10" stroke="#097cb4" stroke-width="4" fill="none"/>'
+            . '<rect x="33" y="108" width="402" height="172" rx="5" fill="#cbd5df"/>'
+            . '<path d="M110 109v171M111 148h323" stroke="#eef3f8" stroke-width="4"/>';
+        $guide = $this->VisualizationDesignerColorGuide(false, $style, 'Only the outer tile changes. The embedded editor keeps its own theme.', $drawing, self::TILE_DESIGNER_AREAS);
+        if (!$illustrated) {
+            $guide['items'] = array_values(array_filter($guide['items'], static fn (array $item): bool => $item['type'] !== 'Image'));
+        }
+        return $this->VisualizationDesignerPanel(false, $this->Translate('Tile designer'), $style, $guide);
+    }
+
+    /** Keep host tokens on the document root intact for the embedded editor. */
+    private function DesignerTileCSS(): string
+    {
+        $css = $this->VisualizationAsset('tile.css');
+        $colors = $this->VisualizationThemeColorOverrides();
+        $properties = [];
+        foreach (['--symc-text' => '--content-color', '--symc-background' => '--card-color', '--symc-accent' => '--accent-color'] as $token => $property) {
+            if (isset($colors[$token])) {
+                $properties[] = $property . ':' . $colors[$token];
+            }
+        }
+        return $properties === [] ? $css : $css . "\nbody{" . implode(';', $properties) . '}';
     }
 
     private function DesignerVisualizationType(): int

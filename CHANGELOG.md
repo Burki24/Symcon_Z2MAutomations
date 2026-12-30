@@ -8,6 +8,7 @@ Veröffentlichungscommit zugeordnet; die automatische Versionierung bleibt maßg
 
 ## Neu
 
+- Der Kacheldesigner bietet eigene Farben für die äußere Symcon-Kachel. Der eingebettete Automationseditor behält seine Gestaltung.
 - Unter **Spenden / Schenkung** öffnet das PayPal-Logo in jeder Instanzkonfiguration die PayPal.Me-Seite des Autors.
 - Z2MConnection unterstützt zusätzlich unseren **MQTT 5 Client** als Gateway.
   Auswahl, Transportstatus, zentrale Systemzuordnung und Übernahmevorschau

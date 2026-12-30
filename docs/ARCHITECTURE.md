@@ -2,6 +2,8 @@
 
 ## Gemeinsamer Designerzugang und native HTML-Kachel
 
+Der Kacheldesigner nutzt den VisualizationThemeConfigurationHelper. Eigene Farben überschreiben nur die CSS-Variablen am body der Kachel. Der eingebettete Editor erhält weiterhin die Hostfarben vom Dokumentwurzelelement. Die gesperrte Ersteinrichtung bleibt auf ihre bisherigen Aktionen beschränkt.
+
 DesignerEmbedding verwendet die vorhandenen VisualizationAssetHelper-,
 HTTP-Origin- und DebugFlowHelper-Verträge. Die bestehende Zentrale aktiviert
 in Create/ApplyChanges Typ 1 für Symcon 9.0 und Typ 2 für Symcon ab 9.1; GetVisualizationTile liefert nur eine

@@ -21,7 +21,7 @@ auch während einer Bearbeitung wechseln; offene Eingaben bleiben erhalten.
 
 Die Regeln werden an eine eigene Zigbee2MQTT-Erweiterung übertragen und dort
 nach dem Aktivieren selbstständig ausgeführt. Symcon muss dafür nicht weiterlaufen.
-Die native Symcon-Kachel bietet einen zusätzlichen Zugang zum Designer.
+Die native Symcon-Kachel bietet einen zusätzlichen Zugang zum Designer. Im Kacheldesigner kannst du die Farben der äußeren Bedienleiste unabhängig vom Automationseditor wählen.
 
 ## Inhaltsverzeichnis
 
