@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../libs/helper/DataFlowHelper.php';
 require_once __DIR__ . '/../libs/helper/ParentConnectionHelper.php';
-require_once __DIR__ . '/../libs/helper/VariablePresentationHelper.php';
+if (!trait_exists(\Burki24\SymconModuleHelper\VariablePresentationHelper::class, false)) {
+    require_once __DIR__ . '/../libs/helper/VariablePresentationHelper.php';
+}
 require_once __DIR__ . '/../libs/helper/ConfigurationFormHelper.php';
-require_once __DIR__ . '/../libs/helper/DebugFlowHelper.php';
+if (!trait_exists(\Burki24\SymconModuleHelper\DebugFlowHelper::class, false)) {
+    require_once __DIR__ . '/../libs/helper/DebugFlowHelper.php';
+}
 require_once __DIR__ . '/../libs/helper/VisualizationAssetHelper.php';
 if (!trait_exists(Burki24\SymconModuleHelper\VisualizationThemeConfigurationHelper::class, false)) {
     require_once __DIR__ . '/../libs/helper/VisualizationThemeConfigurationHelper.php';

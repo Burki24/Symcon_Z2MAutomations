@@ -119,6 +119,7 @@ Veröffentlichungscommit zugeordnet; die automatische Versionierung bleibt maßg
 
 ## Fixes
 
+- Beim gemeinsamen Laden mit anderen Bibliotheken im selben PHP-Prozess werden bereits geladene Debug- und Darstellungshelper wiederverwendet.
 - Der Designer startet nach Ablauf der zweiminütigen Übertragungsfrist
   keinen weiteren Befehl, auch wenn eine Prüfung erst danach erfolgreich
   zurückkommt. Bereits bestätigte Speicherungen bleiben erhalten.
