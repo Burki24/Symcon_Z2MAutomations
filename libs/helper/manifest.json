@@ -116,10 +116,10 @@
             ]
         },
         "VisualizationThemeConfigurationHelper": {
-            "version": "1.0.4",
-            "sha256": "af5beb5be9be1e7f055751c06e890eca3896627659ba772478b4a626c08bcd93",
+            "version": "1.1.0",
+            "sha256": "129dbba3d5346893c9f2d9cce5b1d43996c604b20c55d639018a27a9f654158b",
             "path": "libs/helper/VisualizationThemeConfigurationHelper.php",
-            "source_sha": "cf63ea56d61ee29d89a4a4d6fce99161a36db705",
+            "source_sha": "4ec9307a2ef7e73e64c728662aa97ff809d8eada",
             "assets": [
                 {
                     "path": "libs/helper/translations/VisualizationThemeConfigurationHelper.json",
@@ -136,10 +136,10 @@
                 },
                 {
                     "name": "VisualizationThemeHelper",
-                    "version": "1.1.2",
-                    "sha256": "ffd5ba38a26191fd40c5900f8338ae520fa12904474493712eac7975304f4672",
+                    "version": "1.2.0",
+                    "sha256": "96e0683fa45b55de5731cf5c62710ef611dbea2bca211c9b3be2c2a5a3da27a3",
                     "path": "libs/helper/VisualizationThemeHelper.php",
-                    "source_sha": "cf63ea56d61ee29d89a4a4d6fce99161a36db705"
+                    "source_sha": "4ec9307a2ef7e73e64c728662aa97ff809d8eada"
                 },
                 {
                     "name": "SVGPreviewHelper",
