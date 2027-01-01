@@ -21,7 +21,7 @@ auch während einer Bearbeitung wechseln; offene Eingaben bleiben erhalten.
 
 Die Regeln werden an eine eigene Zigbee2MQTT-Erweiterung übertragen und dort
 nach dem Aktivieren selbstständig ausgeführt. Symcon muss dafür nicht weiterlaufen.
-Die native Symcon-Kachel bietet einen zusätzlichen Zugang zum Designer. Im Kacheldesigner kannst du die Farben der äußeren Bedienleiste unabhängig vom Automationseditor wählen.
+Die native Symcon-Kachel bietet einen zusätzlichen Zugang zum Designer. Im [Kacheldesigner](Z2MAutomations/README.md#kacheldesigner) kannst du für die äußere Bedienleiste eigene Farben oder das Design einer Visu Zentrale aus dem Visu Toolkit wählen. Der eingebettete Automationseditor behält seine Gestaltung.
 
 ## Inhaltsverzeichnis
 

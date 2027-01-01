@@ -4,6 +4,10 @@
 
 Der Kacheldesigner nutzt den VisualizationThemeConfigurationHelper. Eigene Farben überschreiben nur die CSS-Variablen am body der Kachel. Der eingebettete Editor erhält weiterhin die Hostfarben vom Dokumentwurzelelement. Die gesperrte Ersteinrichtung bleibt auf ihre bisherigen Aktionen beschränkt.
 
+Der VisuToolkitHelper 1.3.0 verwaltet die optionale Quelle für die native Kachel einschließlich Referenzen und Änderungsmeldungen. Die Bedienleiste nutzt die Rollen info, ok, warning und error für die Statuslinie und violet für den Fokus. Das verknüpfte Design hat Vorrang. Der Helper liefert alle verfügbaren Designparameter und berechnet die Textfarben für Auswahl und Akzent. Die Kachel verwendet die zur Leiste passenden Werte. Diagramm- und Titelparameter haben dort keine eigene Darstellung.
+
+Die Toolkit-Nachrichten ersetzen ausschließlich die CSS-Werte der Kachel. Der vorhandene Empfänger für DesignerTile bleibt für Status und Zugang zuständig. Änderungen der Visu Zentrale laufen unabhängig von der Entwurfssperre und lösen weder eine neue Sitzung noch eine MQTT-Aktion aus. Die Einbettung übermittelt dem Editor weiterhin nur die bisherigen Hostwerte. Bei großen Einzelinstanz-Formularen entfallen auch die zusätzlichen Farbvorschauen.
+
 DesignerEmbedding verwendet die vorhandenen VisualizationAssetHelper-,
 HTTP-Origin- und DebugFlowHelper-Verträge. Die bestehende Zentrale aktiviert
 in Create/ApplyChanges Typ 1 für Symcon 9.0 und Typ 2 für Symcon ab 9.1; GetVisualizationTile liefert nur eine

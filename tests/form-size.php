@@ -105,6 +105,15 @@ if ($compoundBytes >= 750 * 1024 || !str_contains($compoundForm, $compoundRows[1
 }
 echo 'Large-catalog native form budget passed: ' . $wireBytes . " bytes.\n";
 echo 'Sixteen multi-property rows within native form budget: ' . $compoundBytes . " bytes.\n";
+require __DIR__ . '/visu-core.inc.php';
+IPS_SetProperty($id, 'VisuToolkitColorSource', $core);
+IPS_SetProperty($id, 'VisuToolkitUseDesign', true);
+IPS_ApplyChanges($id);
+$withDesign = $module->GetConfigurationForm();
+$designBytes = strlen(json_encode($withDesign, JSON_THROW_ON_ERROR));
+if ($designBytes >= 750 * 1024 || !str_contains($withDesign, 'VisuToolkitDesignSelection') || !str_contains($withDesign, $compoundRows[15]['Choice'])) {
+    throw new RuntimeException('Keep the design selector and all command choices within the form budget: ' . $designBytes);
+}
 $largeValues = array_map(static fn (int $n): string => str_repeat('x', 277) . $n, range(0, 15));
 foreach ($devices[$firstDevice]['properties'] as &$property) {
     $property['values'] = array_merge($property['values'], $largeValues);

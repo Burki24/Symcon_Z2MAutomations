@@ -607,6 +607,8 @@
             "For waiting automatic runs only. Enable automatic operation after restart as well. Downtime counts toward the waiting time. Completed actions are never repeated; one-shot runs are not resumed.": "Gilt nur für wartende Automatikläufe. Zusätzlich den Automatikbetrieb nach Neustart einschalten. Die Ausfallzeit zählt zur Wartezeit. Erledigte Aktionen werden nicht wiederholt; Einzelstarts werden nicht fortgesetzt.",
             "Choose what happens to a waiting automation after a Z2M restart.": "Bitte wählen, was mit einem wartenden Lauf nach einem Z2M-Neustart geschieht.",
             "Tile designer": "Kacheldesigner",
+            "The line below the message shows the status color. Violet marks keyboard focus unless the design supplies an accent.": "Die Linie unter der Meldung zeigt die Statusfarbe. Violett markiert den Tastaturfokus, sofern das Design keine Akzentfarbe liefert.",
+            "Focused buttons use 18% design accent over the card. Pressed buttons use the full accent.": "Fokussierte Tasten zeigen 18 % Akzentfarbe über dem Kachelhintergrund. Gedrückte Tasten zeigen die volle Akzentfarbe.",
             "Status messages, button labels and borders": "Statusmeldungen, Beschriftungen und Ränder der Schaltflächen",
             "Background of the outer tile": "Hintergrund der äußeren Kachel",
             "Keyboard focus around a button": "Fokusrahmen bei Tastaturbedienung",

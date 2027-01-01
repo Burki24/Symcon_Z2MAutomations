@@ -756,6 +756,48 @@ async function verifyWorkspaceWheel(page) {
     overflowRules = false; await page.reload();
     await page.locator('#edit-automation-button:not(:disabled)').waitFor();
 }
+async function verifyToolkitTile(tile) {
+    // Use the delivered HTML-SDK listener in this Node-only browser fixture.
+    const helper = readFileSync(new URL('../libs/helper/VisuToolkitHelper.php', import.meta.url), 'utf8');
+    const listener = helper.match(/<script>([\s\S]+?)<\/script>/)[1];
+    await tile.evaluate(() => {
+        document.body.appendChild(document.createElement('style')).id = 'visu-toolkit-status';
+        document.body.style.setProperty('--content-color', '#112233');
+        document.body.style.setProperty('--card-color', '#eeeeee');
+        document.body.style.setProperty('--accent-color', '#0055bb');
+    });
+    await tile.addScriptTag({content: listener});
+    const frame = tile.frameLocator('#designer-frame').locator('html');
+    const editorTheme = await frame.getAttribute('style');
+    const push = (colors, theme = {}) => tile.evaluate(data => window.handleMessage(JSON.stringify(data)), {type: 'visu-toolkit-status', colors, theme});
+    const feedback = tile.locator('#feedback');
+    const button = tile.locator('#refresh');
+    const outline = () => button.evaluate(node => getComputedStyle(node).outlineColor);
+    await tile.locator('#renew').focus();
+    await tile.keyboard.press('Shift+Tab');
+    assert.ok(await button.evaluate(node => node.matches(':focus-visible')));
+    const palette = {'--visu-toolkit-violet': '#8833FF', '--visu-toolkit-ok': '#117744'};
+    await push(palette);
+    assert.equal(await outline(), 'rgb(136, 51, 255)');
+    assert.equal(await feedback.evaluate(node => getComputedStyle(node, '::after').backgroundColor), 'rgb(17, 119, 68)');
+    await push({...palette, '--visu-toolkit-design-accent': '#FFFF00', '--visu-toolkit-on-accent': '#000000',
+        '--visu-toolkit-selection': '#F1F1C3', '--visu-toolkit-selection-text': '#000000'},
+    {'--symc-background': '#EEEEEE', '--symc-text': '#333333', '--symc-radius-small': '0px'});
+    assert.equal(await outline(), 'rgb(255, 255, 0)');
+    assert.deepEqual(await button.evaluate(node => {
+        const style = getComputedStyle(node);
+        return [style.backgroundColor, style.color, style.borderRadius];
+    }), ['rgb(241, 241, 195)', 'rgb(0, 0, 0)', '0px']);
+    await tile.keyboard.down('Space');
+    assert.equal(await button.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(255, 255, 0)');
+    await tile.keyboard.up('Space');
+    await tile.getByText('Test system: Ready.', {exact: true}).waitFor();
+    assert.equal(await frame.getAttribute('style'), editorTheme, 'the embedded editor retains its host colors');
+    await push({});
+    assert.equal(await tile.locator('body').evaluate(node => getComputedStyle(node).color), 'rgb(17, 34, 51)');
+    assert.equal(await feedback.evaluate(node => getComputedStyle(node, '::after').backgroundColor), 'rgba(0, 0, 0, 0)');
+}
+
 async function verifyDraftForm(page, view, system, refresh = false, resume = false) {
     const start = view.locator('#draft-wizard-start:not(:disabled)');
     await start.waitFor({state: 'attached'});
@@ -802,6 +844,11 @@ async function verifyDraftForm(page, view, system, refresh = false, resume = fal
     assert.equal(await nameInput.getAttribute('aria-invalid'), 'true');
     assert.ok(await nameInput.evaluate(node => node === node.ownerDocument.activeElement));
     await nameInput.fill(name);
+    if (view !== page) {
+        await page.evaluate(() => window.handleMessage({type: 'visu-toolkit-status', colors: {}, theme: {'--symc-background': '#112233', '--symc-text': '#FFFFFF'}}));
+        assert.equal(await page.locator('body').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(17, 34, 51)');
+        assert.equal(await nameInput.inputValue(), name, 'a design change preserves the open draft');
+    }
     const conditions = dialog.locator('[data-section=conditions]');
     await conditions.locator('summary').click();
     await conditions.getByRole('button', {name: 'Bedingung hinzufügen', exact: true}).click();
@@ -983,6 +1030,7 @@ try {
     await tile.setViewportSize({width: 400, height: 740});
     await tile.goto('http://127.0.0.1:' + server.address().port + '/tile.html');
     await tile.getByText('Designer in der Kachel verbunden.', {exact: false}).waitFor();
+    await verifyToolkitTile(tile);
     await verifyDraftForm(tile, tile.frameLocator('#designer-frame'), 'a', false, true);
     assert.deepEqual(writes.map(write => [write.route, write.systemId]), [['edit', 'a'], ['create', 'b'], ['create', 'b'], ['create', 'a']]);
     assert.equal(writes[1].body.requestId, writes[2].body.requestId, 'refresh retains the request identity');

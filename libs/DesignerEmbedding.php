@@ -10,6 +10,17 @@ use Throwable;
 /** One access contract for the native tile and the existing browser designer. */
 trait DesignerEmbedding
 {
+    protected const VISU_TOOLKIT_ROLES = ['info', 'ok', 'warning', 'error'];
+    protected const VISU_TOOLKIT_DESIGN_OUTPUTS = ['tile'];
+    protected const VISU_TOOLKIT_SELECTION_OUTPUTS = ['tile'];
+    protected const VISU_TOOLKIT_BINDINGS = [
+        'info'    => [],
+        'ok'      => [],
+        'warning' => [],
+        'error'   => [],
+        'violet'  => ['VisualizationThemeAccentColor']
+    ];
+
     protected const TILE_DESIGNER_AREAS = [
         'Text'       => [96, 68, 'Status messages, button labels and borders'],
         'Background' => [425, 42, 'Background of the outer tile'],
@@ -23,12 +34,12 @@ trait DesignerEmbedding
         {
             $html = $this->VisualizationAsset('tile.html');
             $this->DebugEvent('AKTION', 'Vollständigen Designer als Symcon-Kachel vorbereitet. Eigener eingebetteter Arbeitsbereich verwendet die Kachelgröße und Symcons Darstellung; keine Z2M-Anfrage.');
-            return str_replace(
+            return $this->VisuToolkitTileHTML(str_replace(
                 ['/* TILE_STYLE */', '/* TILE_ORIGIN */', '/* TILE_INTERACTION */', '/* TILE_SCRIPT */', '/* TILE_BOOTSTRAP */'],
                 [$this->DesignerTileCSS(), $this->VisualizationHTTPOriginScript(), $this->VisualizationInteractionScript(), $this->VisualizationAsset('tile.js'),
                     json_encode(['version' => 1, 'objectId' => $this->InstanceID, 'canMaximize' => $this->DesignerVisualizationType() === 2, 'path' => '/hook/' . $this->DesignerHookName() . '/index.html'], JSON_THROW_ON_ERROR | JSON_HEX_TAG)],
                 $html
-            );
+            ));
         });
     }
 
@@ -78,7 +89,24 @@ trait DesignerEmbedding
         if (!$illustrated) {
             $guide['items'] = array_values(array_filter($guide['items'], static fn (array $item): bool => $item['type'] !== 'Image'));
         }
-        return $this->VisualizationDesignerPanel(false, $this->Translate('Tile designer'), $style, $guide);
+        if ($this->VisuToolkitColors(false)) {
+            $guide['items'][] = ['type' => 'Label', 'caption' => $this->Translate('The line below the message shows the status color. Violet marks keyboard focus unless the design supplies an accent.')];
+        }
+        if (isset($this->VisuToolkitDesign(false)['accentColor'])) {
+            $guide['items'][] = ['type' => 'Label', 'caption' => $this->Translate('Focused buttons use 18% design accent over the card. Pressed buttons use the full accent.')];
+        }
+        $panel = $this->VisualizationDesignerPanel(false, $this->Translate('Tile designer'), $style, $guide);
+        $panel = $this->VisuToolkitForm(['elements' => [$panel]])['elements'][0];
+        if (!$illustrated) {
+            // Large legacy forms keep controls, warnings and the text guide, omitting the swatch previews.
+            foreach ($panel['items'] as &$section) {
+                if ($section['name'] === 'TileDesignerColors') {
+                    $section['items'] = array_values(array_filter($section['items'], static fn (array $item): bool => $item['type'] !== 'ExpansionPanel'));
+                }
+            }
+            unset($section);
+        }
+        return $panel;
     }
 
     /** Keep host tokens on the document root intact for the embedded editor. */
@@ -106,15 +134,16 @@ trait DesignerEmbedding
         if ($this->WorkspaceMode()) {
             $overview = json_decode($this->WorkspaceOverview($this->ReadWorkspace()), true, 32, JSON_THROW_ON_ERROR);
             foreach ($overview['systems'] as $system) {
+                [$status, $role] = match (true) {
+                    !$system['connectionCurrent']      => ['Systemzuordnung bitte prüfen', 'warning'],
+                    !$system['online']                 => ['Z2M noch nicht als erreichbar bestätigt', 'warning'],
+                    !$system['confirmed']              => ['Erweiterung noch nicht bestätigt', 'warning'],
+                    $system['activeRevision'] !== null => ['Automatik aktiv · Stand ' . $system['activeRevision'], 'ok'],
+                    default                            => ['Kein aktiver Automatikbetrieb bestätigt', 'info']
+                };
                 $systems[] = ['systemId' => $system['systemId'], 'name' => $system['name'], 'baseTopic' => $system['binding']['baseTopic'],
                     'rules'              => $system['rules'], 'sequences' => $system['sequences'], 'openInput' => $system['openInput'],
-                    'status'             => match (true) {
-                        !$system['connectionCurrent']      => 'Systemzuordnung bitte prüfen',
-                        !$system['online']                 => 'Z2M noch nicht als erreichbar bestätigt',
-                        !$system['confirmed']              => 'Erweiterung noch nicht bestätigt',
-                        $system['activeRevision'] !== null => 'Automatik aktiv · Stand ' . $system['activeRevision'],
-                        default                            => 'Kein aktiver Automatikbetrieb bestätigt'
-                    }];
+                    'status'             => $status, 'statusRole' => $role];
             }
             if ($selected === '') $selected = $overview['selectedSystem'];
         }

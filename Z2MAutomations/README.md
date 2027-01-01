@@ -767,7 +767,19 @@ richten sich nach dem Symcon-Client. **Status aktualisieren** liest den vorhande
 Modulstand. **Zugang erneuern** verlängert den Zugang, ohne offene Eingaben oder
 die Systemauswahl zu verwerfen.
 
-Im **Kacheldesigner** der Instanz kannst du eigene Kachelfarben einschalten. **Text** färbt Status, Schaltflächentext und Ränder. **Hintergrund** gilt für die äußere Kachel. **Akzent** markiert die per Tastatur fokussierte Schaltfläche. Unveränderte Farben folgen weiterhin Symcon. Nach dem Ausschalten verwendet die gesamte Leiste wieder die Symcon-Farben. Die Farbwahl des eingebetteten Automationseditors bleibt davon unabhängig. Bei sehr großen Einzelinstanz-Formularen erscheint die Farblegende ohne Beispielbild, damit alle Geräteoptionen verfügbar bleiben.
+### Kacheldesigner
+
+Die Farben gelten für die äußere Bedienleiste. Der eingebettete Automationseditor behält die Farben seines Symcon-Clients. Ohne Visu Toolkit kannst du die bisherigen Kachelfarben wie gewohnt verwenden.
+
+Wenn eine **Visu Zentrale** eingerichtet ist, wähle im Kacheldesigner unter **Farben** die **Gestaltungsquelle** und speichere die Instanz. Bei mehreren Zentralen wählst du die gewünschte direkt in diesem Feld.
+
+- **Eigene Gestaltung verwenden** ist die Voreinstellung. **Text** färbt Status, Schaltflächentext und Ränder. **Hintergrund** gilt für die äußere Kachel. **Akzent** markiert die per Tastatur fokussierte Schaltfläche. Unveränderte Farben folgen Symcon.
+- **Farben aus Visu Toolkit übernehmen** färbt die Linie unter der Statusmeldung nach Information, Erfolg, Warnung oder Fehler. Violett kennzeichnet den Tastaturfokus. Der Meldungstext bleibt sichtbar.
+- **Vollständiges Design aus Visu Toolkit übernehmen** nutzt zusätzlich die Farben der Standardkachel für Hintergrund und Text sowie den Eckenradius für Schaltflächen. Die Design-Akzentfarbe hat Vorrang vor Violett. Der Fokus erhält 18 % Akzentfarbe über dem Kachelhintergrund, eine gedrückte Taste die volle Akzentfarbe. Dafür benötigt die Visu Zentrale ab Visu Toolkit 1.5 eine verknüpfte Kachelvisualisierung mit eigenem Design.
+
+**Textkontrast der Auswahl automatisch korrigieren (Design-Akzentfarbe)** ist zunächst ausgeschaltet. Ist die Option eingeschaltet, ersetzt die Kachel schlecht lesbare Schrift auf fokussierten und gedrückten Tasten durch Schwarz oder Weiß. Die Akzentfarbe bleibt erhalten.
+
+Änderungen an der gewählten Zentrale oder ihrem Design aktualisieren die offene Kachel. Fehlende Designwerte fallen auf die verfügbaren Farben zurück. Bei Ausfall der Zentrale oder Rückkehr zur eigenen Gestaltung gelten wieder deine gespeicherten Werte. Übernommene Farbfelder sind während der Nutzung gesperrt. Bei sehr großen Einzelinstanz-Formularen bleibt die Textlegende erhalten und die Beispielbilder entfallen.
 
 Die normale Kachel ist unter Symcon 9.0 verfügbar. **Kachel vergrößern** verwendet
 ab Symcon 9.1 dessen native HTML-Großansicht. Vor dem Vergrößern offene Dialoge

@@ -1,5 +1,18 @@
 # Projektkontext: Z2MAutomations
 
+## Visu Toolkit in der nativen Kachel
+
+Die Automationszentrale bietet im Kacheldesigner wahlweise die eigene Gestaltung,
+die Farben oder das vollständige Design einer Visu Zentrale an. Das gilt auch
+für bestehende Einzelinstanzen. Der eingebettete Editor behält die Hostfarben.
+Das gemeinsame Designer-Paket 0.158.0 (0d03baaa4072) bleibt unverändert.
+
+Der Offline-Test mit einer synthetischen Zentrale prüft die 16 Designwerte,
+Kontrastkorrektur, Ausfälle und Rückkehr zur eigenen Gestaltung. Im lokalen
+Chromium-Test wurden Fokus, gedrückte Tasten, Farbwechsel bei offenem Entwurf
+und Mausradbewegungen in beide Richtungen im eingebetteten Dialog geprüft.
+Der Praxistest im nativen Symcon-Client mit einer realen Visu Zentrale steht aus.
+
 ## Partner-device preflight – 2026-11-16
 
 Browser designer and tile validate the current draft and required partner device

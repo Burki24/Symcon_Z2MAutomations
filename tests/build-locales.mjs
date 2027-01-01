@@ -19,6 +19,8 @@ for (const module of ['Z2MAutomations', 'Z2MConnection']) {
     if (module === 'Z2MAutomations') {
         for (const caption of [
             'Tile designer',
+            'The line below the message shows the status color. Violet marks keyboard focus unless the design supplies an accent.',
+            'Focused buttons use 18% design accent over the card. Pressed buttons use the full accent.',
             'Status messages, button labels and borders',
             'Background of the outer tile',
             'Keyboard focus around a button',
