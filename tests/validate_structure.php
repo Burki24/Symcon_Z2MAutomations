@@ -19,7 +19,7 @@ foreach (['AGENTS.md', 'PROJECT_CONTEXT.md', 'README.md', 'CHANGELOG.md', 'LICEN
 foreach (['tests.yml' => ['php-tests'], 'update-library-metadata.yml' => ['php-tests', 'library-metadata']] as $file => $actions) {
     $workflow = file_get_contents($root . '/.github/workflows/' . $file);
     foreach ($actions as $action) {
-        $reference = 'Burki24/Symcon_ModuleCI/' . $action . '@v1.2.0';
+        $reference = 'Burki24/Symcon_ModuleCI/' . $action . ($action === 'php-tests' ? '@v1.3.0' : '@v1.2.0');
         $check(preg_match('/^ *uses: +' . preg_quote($reference, '/') . ' *$/m', $workflow) === 1, $file . ' must use ' . $reference);
     }
 }
