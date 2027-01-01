@@ -149,6 +149,27 @@
                     "source_sha": "cf63ea56d61ee29d89a4a4d6fce99161a36db705"
                 }
             ]
+        },
+        "VisuToolkitHelper": {
+            "version": "1.3.0",
+            "sha256": "e35c8821a4ce6bbfa92256324f4ad3cd8230f5e64fa2ab029bf63df23b0c2378",
+            "path": "libs/helper/VisuToolkitHelper.php",
+            "source_sha": "f7a65224914c4c4c4b55b764c085f245a2b4c979",
+            "assets": [
+                {
+                    "path": "libs/helper/translations/VisuToolkitHelper.json",
+                    "sha256": "848b991541eb9c4c2b751f1de0e2a7ff5b2e441399d7fa3d8c7a484323375e2a"
+                }
+            ],
+            "dependencies": [
+                {
+                    "name": "HelperTranslationHelper",
+                    "version": "1.0.2",
+                    "sha256": "7c0184b51923e3f4f78fb150d403ea092b0117b0b01fb5c04fdc4568b269ebdd",
+                    "path": "libs/helper/HelperTranslationHelper.php",
+                    "source_sha": "f7a65224914c4c4c4b55b764c085f245a2b4c979"
+                }
+            ]
         }
     }
 }

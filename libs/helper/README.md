@@ -15,6 +15,7 @@ The files in this directory are vendored from
 | `VisualizationAssetHelper.php` | 1.1.3 | `0014b5d0a6f25f2b3bf3f24e40068138949b7325ae4cffa904ef60b8b2159d21` |
 | `ParentConnectionHelper.php` | 1.0.0 | `d4f01dee721aa32e64410979ca15b2795a0fcc59c0232c0ad69e4702d9ff573c` |
 | `VariablePresentationHelper.php` | 2.1.1 | `c3212189b2dffda2e582a59ab8ba5d7f2a563dc2f3ea841ec9e877e4400de650` |
+| `VisuToolkitHelper.php` | 1.3.0 | `e35c8821a4ce6bbfa92256324f4ad3cd8230f5e64fa2ab029bf63df23b0c2378` |
 | `VisualizationThemeConfigurationHelper.php` | 1.1.0 | `129dbba3d5346893c9f2d9cce5b1d43996c604b20c55d639018a27a9f654158b` |
 | `VisualizationThemeHelper.php` | 1.2.0 | `96e0683fa45b55de5731cf5c62710ef611dbea2bca211c9b3be2c2a5a3da27a3` |
 | `SVGPreviewHelper.php` | 1.0.0 | `14313a55020df27931e1ffe071fa599a39152493c6305ab2ef5322922981817b` |
