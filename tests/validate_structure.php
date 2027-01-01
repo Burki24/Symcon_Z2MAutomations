@@ -85,16 +85,15 @@ foreach ($modules as $path) {
 $subscription = $readJson($root . '/.helper-sync.json');
 $manifest = $readJson($root . '/libs/helper/manifest.json');
 $check(($subscription['helpers']['VisuToolkitHelper']['target'] ?? '') === 'libs/helper/VisuToolkitHelper.php', 'VisuToolkitHelper subscription');
-// Allow only the pre-sync manifest until the first central delivery.
-if (hash_file('sha256', $root . '/libs/helper/manifest.json') === 'e6829d5ab57494e4735a2b1de41f3f513a9bdc8be36a63ce006db7c069fa0899'
-    && !file_exists($root . '/libs/helper/VisuToolkitHelper.php')
-    && !file_exists($root . '/libs/helper/translations/VisuToolkitHelper.json')) {
-    unset($subscription['helpers']['VisuToolkitHelper']);
-}
 foreach ($subscription['helpers'] as $name => $helper) {
     $entry = $manifest['helpers'][$name];
     $check($entry['path'] === $helper['target'], 'Helper target');
     $check(hash_file('sha256', $root . '/' . $entry['path']) === $entry['sha256'], 'Helper integrity: ' . $name);
+}
+$toolkit = $manifest['helpers']['VisuToolkitHelper'];
+foreach (['assets' => 'libs/helper/translations/VisuToolkitHelper.json', 'dependencies' => 'libs/helper/HelperTranslationHelper.php'] as $group => $path) {
+    $matches = array_values(array_filter($toolkit[$group], static fn (array $file): bool => $file['path'] === $path));
+    $check(count($matches) === 1 && hash_file('sha256', $root . '/' . $path) === $matches[0]['sha256'], 'VisuToolkitHelper bundle: ' . $path);
 }
 foreach ($ids as $id) {
     $check(preg_match('/\A\{[A-F0-9]{8}(?:-[A-F0-9]{4}){3}-[A-F0-9]{12}\}\z/D', $id) === 1, 'Invalid GUID');
