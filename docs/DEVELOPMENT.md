@@ -3535,11 +3535,9 @@ bricht die lokale Prüfung mit klarer Fehlermeldung ab; kein stilles Überspring
 und kein Download. Ein separat kopierter Library-Checkout benötigt daher auch
 einen zentralen CI-Checkout beziehungsweise die gesetzte Variable.
 
-Z2MAutomations nutzt für diese Integration `php-tests@main`; die Style-Action
-bleibt auf v1.0.0. Der zentrale Stand muss zuerst auf main verfügbar sein,
-bevor die Consumer-CI ausgeführt wird.
-Nach einem gesondert beauftragten ModuleCI-Release kann auf dessen Tag umgestellt
-werden. Keine anderen Libraries oder veröffentlichten Tags wurden verändert.
+Z2MAutomations verwendet `php-tests@v1.3.0` für die Kodierungsprüfung und
+die Prüfung der Gestaltungsquelle im Kacheldesigner. Der lokale CI-Checkout
+muss diese Version enthalten. Die Style-Action bleibt auf v1.2.0.
 
 Die Prüfung liest eigene Textdateien, meldet ungültiges UTF-8, Ersatzzeichen
 und typische einfach/doppelt beschädigte deutsche Sonderzeichen mit relativem
@@ -4065,7 +4063,7 @@ Der unveränderte StylePHP-JSON-Checker durchsucht rekursiv auch node_modules;
 seine Vollprüfung erfolgt deshalb in einem Checkout ohne installierte Node-
 Abhängigkeiten. CI hält Style- und Testjob entsprechend getrennt.
 Die CI nutzt `Symcon_ModuleCI/style@v1.2.0` für StylePHP und
-`Symcon_ModuleCI/php-tests@v1.2.0` für PHP-Tests. Zusätzlich läuft
+`Symcon_ModuleCI/php-tests@v1.3.0` für PHP-Tests. Zusätzlich läuft
 php-cs-fixer explizit im Prüfmodus mit festgelegter Werkzeugversion.
 
 tests/run.php umfasst Strukturprüfung, Helper-Integrität, Instanzerstellung,

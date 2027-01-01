@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+require_once (getenv('SYMCON_MODULE_CI_ROOT') ?: dirname(__DIR__, 2) . '/Symcon_ModuleCI') . '/php-tests/scripts/VisuToolkitCheck.php';
+VisuToolkitCheck::colors(dirname(__DIR__));
+
 require __DIR__ . '/stubs/autoload.php';
 IPS\Kernel::reset();
 $root = dirname(__DIR__);
@@ -56,6 +59,7 @@ checkTile(tileField($form(), 'VisuToolkitDesignSelection') === null && !IPS_GetP
 $messages = $module->Messages();
 $refs = $module->GetReferenceList();
 require __DIR__ . '/visu-core.inc.php';
+VisuToolkitCheck::form($form(), $core, false);
 $options = tileField($form(), 'VisuToolkitDesignSelection')['options'];
 checkTile(count($options) === 3 && array_column($options[2]['value'], 'value') === [$core, true], 'Select local, palette or full design in one step');
 IPS_SetProperty($id, 'VisualizationThemeUseCustomColors', true);
