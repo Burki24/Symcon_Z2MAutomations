@@ -8,6 +8,7 @@ Veröffentlichungscommit zugeordnet; die automatische Versionierung bleibt maßg
 
 ## Neu
 
+- Der Kacheldesigner übernimmt auf Wunsch Farben oder das vollständige Design einer Visu Zentrale aus dem Visu Toolkit. Änderungen erreichen die offene Bedienleiste. Für den Design-Akzent lässt sich die Textkontrastkorrektur zuschalten.
 - Der Kacheldesigner bietet eigene Farben für die äußere Symcon-Kachel. Der eingebettete Automationseditor behält seine Gestaltung.
 - Unter **Spenden / Schenkung** öffnet das PayPal-Logo in jeder Instanzkonfiguration die PayPal.Me-Seite des Autors.
 - Z2MConnection unterstützt zusätzlich unseren **MQTT 5 Client** als Gateway.

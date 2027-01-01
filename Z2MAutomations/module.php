@@ -15,6 +15,7 @@ require_once __DIR__ . '/../libs/helper/VisualizationAssetHelper.php';
 if (!trait_exists(Burki24\SymconModuleHelper\VisualizationThemeConfigurationHelper::class, false)) {
     require_once __DIR__ . '/../libs/helper/VisualizationThemeConfigurationHelper.php';
 }
+require_once __DIR__ . '/../libs/helper/VisuToolkitHelper.php';
 require_once __DIR__ . '/../libs/helper/HttpResponseHelper.php';
 require_once __DIR__ . '/../libs/AutomationDesigner.php';
 require_once __DIR__ . '/../libs/DesignerEmbedding.php';
@@ -84,6 +85,7 @@ class Z2MAutomations extends IPSModuleStrict
     use Burki24\SymconModuleHelper\DebugFlowHelper;
     use Burki24\SymconModuleHelper\VisualizationAssetHelper;
     use Burki24\SymconModuleHelper\VisualizationThemeConfigurationHelper;
+    use Burki24\SymconModuleHelper\VisuToolkitHelper;
     use Burki24\SymconModuleHelper\HttpResponseHelper;
     use Z2MAutomations\AutomationDesigner;
     use Z2MAutomations\DesignerEmbedding;
@@ -142,6 +144,7 @@ class Z2MAutomations extends IPSModuleStrict
         {
             parent::Create();
             $this->RegisterVisualizationThemeProperties();
+            $this->RegisterVisuToolkitProperties();
             $this->SetVisualizationType($this->DesignerVisualizationType());
             $this->SetBuffer('ModulePropertiesReady', '');
             $this->SetReceiveDataFilter(Z2MProtocol::BLOCK_RECEIVE_FILTER);
@@ -218,6 +221,7 @@ class Z2MAutomations extends IPSModuleStrict
         {
             parent::ApplyChanges();
             $this->SetVisualizationType($this->DesignerVisualizationType());
+            $this->ApplyVisuToolkit();
             $this->ResetWorkspaceCatalogRefresh();
             $this->ResetWorkspaceDraftSync();
             $this->InterruptWorkspaceInstallations();
@@ -316,6 +320,11 @@ class Z2MAutomations extends IPSModuleStrict
 
     public function MessageSink(int $TimeStamp, int $SenderID, int $Message, array $Data): void
     {
+        // Design notifications are independent of editor ownership and must never start a transport action.
+        if ($this->HandleVisuToolkitMessage($SenderID, $Message)) {
+            $this->DebugEvent('AKTION', 'Gestaltung der Kachel nach Meldung der Visu-Zentrale oder Kachelvisualisierung geprüft. Entwürfe und Z2M bleiben unverändert.');
+            return;
+        }
         $this->TraceModuleCall(__FUNCTION__, __LINE__, function () use ($TimeStamp, $SenderID, $Message, $Data): void
         {
             if (($SenderID === $this->InstanceID && in_array($Message, [FM_CONNECT, FM_DISCONNECT], true))
