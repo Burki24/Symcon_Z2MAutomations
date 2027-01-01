@@ -771,7 +771,9 @@ die Systemauswahl zu verwerfen.
 
 Die Farben gelten für die äußere Bedienleiste. Der eingebettete Automationseditor behält die Farben seines Symcon-Clients. Ohne Visu Toolkit kannst du die bisherigen Kachelfarben wie gewohnt verwenden.
 
-Wenn eine **Visu Zentrale** eingerichtet ist, wähle im Kacheldesigner unter **Farben** die **Gestaltungsquelle** und speichere die Instanz. Bei mehreren Zentralen wählst du die gewünschte direkt in diesem Feld.
+[Visu Toolkit einrichten und Gestaltungsquelle wählen](../README.md#visu-toolkit)
+
+Wenn eine **Visu Zentrale** eingerichtet ist, öffne im Kacheldesigner **Farben**. Wähle unter **Gestaltungsquelle** die Zentrale und den gewünschten Umfang. Speichere mit **Übernehmen**.
 
 - **Eigene Gestaltung verwenden** ist die Voreinstellung. **Text** färbt Status, Schaltflächentext und Ränder. **Hintergrund** gilt für die äußere Kachel. **Akzent** markiert die per Tastatur fokussierte Schaltfläche. Unveränderte Farben folgen Symcon.
 - **Farben aus Visu Toolkit übernehmen** färbt die Linie unter der Statusmeldung nach Information, Erfolg, Warnung oder Fehler. Violett kennzeichnet den Tastaturfokus. Der Meldungstext bleibt sichtbar.

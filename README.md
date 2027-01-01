@@ -21,7 +21,7 @@ auch während einer Bearbeitung wechseln; offene Eingaben bleiben erhalten.
 
 Die Regeln werden an eine eigene Zigbee2MQTT-Erweiterung übertragen und dort
 nach dem Aktivieren selbstständig ausgeführt. Symcon muss dafür nicht weiterlaufen.
-Die native Symcon-Kachel bietet einen zusätzlichen Zugang zum Designer. Im [Kacheldesigner](Z2MAutomations/README.md#kacheldesigner) kannst du für die äußere Bedienleiste eigene Farben oder das Design einer Visu Zentrale aus dem Visu Toolkit wählen. Der eingebettete Automationseditor behält seine Gestaltung.
+Die native Symcon-Kachel bietet einen zusätzlichen Zugang zum Designer. Die äußere Bedienleiste kann [Farben und Design aus dem Visu Toolkit](#visu-toolkit) übernehmen.
 
 ## Inhaltsverzeichnis
 
@@ -189,6 +189,38 @@ erhalten. Ein Erweiterungsupdate kann laufende Abläufe kurz unterbrechen.
 Die weitere Konfiguration und Bedienung des Webfrontends stehen in der
 [Anleitung zum Browserdesigner](Z2MAutomations/README.md#automationsdesigner-im-browser).
 Die MQTT-Einrichtung ist in der README des Verbindungsmoduls beschrieben.
+
+### Visu Toolkit
+
+Die Einstellung gilt nur für die äußere Bedienleiste der nativen Kachel. Der eingebettete Automationseditor behält seine Gestaltung.
+
+Mit dem [Visu Toolkit von Heiko (pitti)](https://community.symcon.de/t/modul-visu-toolkit-html-kacheln-ohne-flackern/145216) kann eine **Visu Zentrale** die Farben mehrerer Ansichten steuern. Die Farben werden automatisch zugeordnet. Die eigene Gestaltung funktioniert auch ohne Toolkit.
+
+1. Richte im Visu Toolkit eine **Visu Zentrale** ein. Für das vollständige Design brauchst du Visu Toolkit ab Version 1.5 und eine Kachelvisualisierung mit eigenem Design. Wähle diese Visualisierung in der Zentrale aus.
+2. Öffne im **Kacheldesigner** den Bereich **Farben**. Wähle unter **Gestaltungsquelle** die Zentrale und den gewünschten Umfang. Bei mehreren Zentralen helfen Name und Instanz-ID bei der Auswahl.
+3. Speichere mit **Übernehmen**. Prüfe danach im Designer, welche Farben die Zentrale liefert.
+
+| Gestaltungsquelle | Wirkung |
+| --- | --- |
+| **Eigene Gestaltung verwenden** | Das ist die Voreinstellung. Mit dieser Wahl gelten wieder die gespeicherten lokalen Einstellungen. |
+| **Farben aus Visu Toolkit übernehmen** | Die Ansicht übernimmt die passenden Palettenfarben und Farbrollen. |
+| **Vollständiges Design aus Visu Toolkit übernehmen** | Zusätzlich gelten die passenden Designwerte der Kachelvisualisierung, etwa für Hintergrund, Text und Akzent. |
+
+**Farbrollen** beschreiben, wofür eine Farbe steht. Das Toolkit unterscheidet Information (`info`), Erfolg (`ok`), Warnung (`warning`), Fehler (`error`), Ereignis (`event`), Aufgabe (`task`), Neutral (`neutral`) und Alle (`all`). Jede Ansicht nutzt die für sie passenden Rollen.
+
+Die Linie unter einer Statusmeldung nutzt Information, Erfolg, Warnung oder Fehler.
+
+Beim vollständigen Design hat die **Design-Akzentfarbe** für Auswahl und Fokus Vorrang. Fehlt sie, gilt die bisherige Farbzuordnung.
+
+**Textkontrast der Auswahl automatisch korrigieren (Design-Akzentfarbe)** ist standardmäßig aus. Bei einem Kontrast unter 4,5:1 wechselt die Schrift auf fokussierten und gedrückten Tasten zu Schwarz oder Weiß. Die gespeicherten Farben bleiben erhalten.
+
+**Wenn die Auswahl oder Farben fehlen**
+
+- Ohne kompatible Zentrale und ohne gespeicherte Zuordnung bleibt die Auswahl ausgeblendet.
+- Beim vollständigen Design bedeutet **16/16**, dass die Zentrale alle 16 Designparameter liefert. Welche davon die Ansicht verwendet, hängt vom Modul ab.
+- Fehlt das eigene Design, bleiben die verfügbaren Toolkit-Farben aktiv. Für fehlende Werte und bei Ausfall der Zentrale gelten die bisherigen Einstellungen.
+
+Im [Kacheldesigner](Z2MAutomations/README.md#kacheldesigner) siehst du, wie sich die Farben auf Status, Tastaturfokus und gedrückte Schaltflächen auswirken.
 
 ## 6. Änderungen
 
